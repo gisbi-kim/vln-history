@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VLN의 계보와 현실의 벽 — Embodied Navigation Research Essay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>EMBODIED NAVIGATION · RESEARCH ESSAY</span>
+      </a>
+
+      <nav class="top-nav" aria-label="주요 섹션">
+        <a href="#evolution-map">계보도</a>
+        <a href="#part-0">0부 고전</a>
+        <a href="#part-1">1부 기원</a>
+        <a href="#part-2">2부 VLA</a>
+        <a href="#part-3">3부 구조·지도</a>
+        <a href="#part-4">4부 메모리</a>
+        <a href="#part-5">5부 현실의 벽</a>
+        <a href="#paper-archive">참고 논문</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn toc-mobile-btn" id="toc-mobile-btn" type="button" aria-expanded="false">목차</button>
+        <a class="icon-btn" id="lang-toggle" href="./en.html" title="Switch to English">EN</a>
+        <button class="icon-btn" id="theme-toggle" type="button" title="다크/라이트 모드 전환">DARK</button>
+        <button class="icon-btn" id="print-btn" type="button" title="인쇄">인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="eyebrow">RESEARCH ESSAY · NOVEMBER 2026</div>
+        <h1>VLN의 계보와 현실의 벽</h1>
+        <p class="hero-sub">
+          파노라마 그래프 위를 순간이동하던 <span class="term" data-term="r2r">R2R</span>(2018)에서,
+          <span class="term" data-term="vla">Navigation VLA</span>와 지속 메모리, 그리고 실제 복도에서 왜 멈추는지를 해부하는 최신 연구들까지.
+          지난 8년간 Vision-and-Language Navigation이 어떤 가정을 깨며 진화해 왔고, 지금 어떤 병목 앞에 서 있는지 핵심 전환점 24편으로 정리한다.
+        </p>
+
+        <div class="meta-pills">
+          <span class="meta-pill">6부 구성 · 고전 내비게이션 → 2026 VLN</span>
+          <span class="meta-pill">원논문 피겨 9편 + 모션그래픽 6종</span>
+          <span class="meta-pill">KaTeX 수식 · 의사코드 · 28편 아카이브</span>
+          <span class="meta-pill">피겨 클릭 → 확대 보기</span>
+        </div>
+      </div>
+
+      <aside class="hero-stat-box" aria-label="아티클 요약">
+        <div class="hero-stat-num">1968–26</div>
+        <div class="hero-stat-label">CLASSICAL TO VLN · 28 PAPERS</div>
+        <div class="hero-stat-sub">
+          A*와 SLAM의 기하학적 내비게이션에서 출발해, 언어·파운데이션 모델·동적 4D 현실 세계로 확장된 궤적.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Quick-Jump Part Cards -->
+    <div class="part-cards">
+      <a class="part-card" href="#part-0">
+        <div>
+          <div class="part-card-num">PART 00 · 1968–2016</div>
+          <div class="part-card-title">Robot Navigation이란 무엇인가</div>
+        </div>
+        <div class="part-card-meta">A* · Pure Pursuit · SSH · SLAM</div>
+      </a>
+
+      <a class="part-card" href="#part-1">
+        <div>
+          <div class="part-card-num">PART 01 · 2018–2021</div>
+          <div class="part-card-title">문제의 탄생: 그래프에서 연속 공간으로</div>
+        </div>
+        <div class="part-card-meta">R2R · VLN-CE · RxR · Waypoint</div>
+      </a>
+
+      <a class="part-card" href="#part-2">
+        <div>
+          <div class="part-card-num">PART 02 · 2024–2026</div>
+          <div class="part-card-title">파운데이션 모델과 Navigation VLA</div>
+        </div>
+        <div class="part-card-meta">VLFM · Mobility VLA · NaVILA · OmniVLA</div>
+      </a>
+
+      <a class="part-card" href="#part-3">
+        <div>
+          <div class="part-card-num">PART 03 · 2025–2026</div>
+          <div class="part-card-title">Slow-Fast, 이중 메모리, 지도 입력</div>
+        </div>
+        <div class="part-card-meta">DualVLN · JanusVLN · FloNa · WayTrace</div>
+      </a>
+
+      <a class="part-card" href="#part-4">
+        <div>
+          <div class="part-card-num">PART 04 · 2023–2026</div>
+          <div class="part-card-title">지속 메모리와 변하는 4D 세계</div>
+        </div>
+        <div class="part-card-meta">IVLN · ReMEmbR · MOON · EvoNav-Bench</div>
+      </a>
+
+      <a class="part-card" href="#part-5">
+        <div>
+          <div class="part-card-num">PART 05 · 2025–2026</div>
+          <div class="part-card-title">현실의 벽: 복도에서 왜 멈추는가</div>
+        </div>
+        <div class="part-card-meta">VLN-PE · LiveVLN · NavBind · SidewalkBench</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main 2-Column Reading Layout -->
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar" aria-label="목차">
+      <div class="sidebar-title">CONTENTS</div>
+      <ul class="toc-list">
+        <li class="toc-group"><a class="toc-link" href="#evolution-map"><span class="toc-num">MAP</span><span>VLN 8년 계보도</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-0"><span class="toc-num">00</span><span>Robot Navigation이란</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-1"><span class="toc-num">01</span><span>그래프에서 연속 공간으로</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-2"><span class="toc-num">02</span><span>파운데이션 모델과 VLA</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-3"><span class="toc-num">03</span><span>Slow-Fast·메모리·지도 입력</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#lab-dual-system"><span class="toc-num">L1</span><span>지연·주행 시뮬레이터</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-4"><span class="toc-num">04</span><span>지속 메모리와 4D 세계</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-5"><span class="toc-num">05</span><span>현실의 벽과 실패 분석</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#lab-failure-triage"><span class="toc-num">L2</span><span>실세계 실패 귀인 매트릭스</span></a></li>
+      </ul>
+      <hr class="toc-divider" />
+      <ul class="toc-list">
+        <li class="toc-group"><a class="toc-link" href="#paper-archive"><span class="toc-num">REF</span><span>참고 논문 24편 아카이브</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Editorial Reading Column -->
+    <main class="content">
+
+      <!-- 00. Evolution Tree -->
+      <section class="section-block" id="evolution-map">
+        <div class="section-kicker">00 · TIMELINE MAP</div>
+        <h2>한눈에 보는 VLN 8년 계보도 (2018–2026)</h2>
+        <p class="section-lead">
+          VLN 연구의 지난 8년은 단순한 벤치마크 점수 경쟁이 아니다.
+          <strong>① 문제 정의의 현실화</strong>, <strong>② 범용 파운데이션 모델의 유입</strong>,
+          <strong>③ 아키텍처와 입력 모달리티의 분화</strong>, <strong>④ 지속 메모리와 실세계 실행 병목의 해결</strong>이라는 네 축이 서로 밀고 당기며 진화해 왔다.
+          아래 노드를 클릭하면 각 논문의 핵심 기여와 원문 링크를 바로 볼 수 있다.
+        </p>
+
+        <div class="widget-box">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE GENEALOGY</div>
+              <h3 class="widget-title">4-Track VLN Evolution Map</h3>
+            </div>
+            <div class="tree-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>문제·벤치마크</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>파운데이션·VLA</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--indigo)"></span>구조·지도 입력</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>메모리·실세계 실행</span>
+            </div>
+          </div>
+
+          <div class="tree-scroll">
+            <svg id="evolution-svg" viewBox="0 0 940 355" role="img" aria-label="2018년부터 2026년까지 VLN 핵심 논문 계보도"></svg>
+          </div>
+
+          <div class="tree-inspector" id="tree-inspector" aria-live="polite">
+            <div class="tree-inspector-body">
+              <div class="venue-tag accent" id="insp-venue">CVPR 2018</div>
+              <div class="tree-inspector-title" id="insp-title">R2R · Vision-and-Language Navigation</div>
+              <p class="tree-inspector-desc" id="insp-desc">노드를 클릭하면 해당 논문의 핵심 기여와 본문 위치가 표시된다.</p>
+            </div>
+            <div class="tree-inspector-actions">
+              <a class="icon-btn" id="insp-section" href="#part-1">본문으로 ↓</a>
+              <a class="icon-btn" id="insp-link" href="https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html" target="_blank" rel="noopener">원문 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 0 -->
+      <section class="section-block" id="part-0">
+        <div class="section-kicker">PART 00 · PROLOGUE · 1968–2016</div>
+        <h2>Robot Navigation이란 무엇인가: 좌표에서 의미로</h2>
+        <p class="section-lead">
+          VLN을 이해하려면 먼저 딥러닝 이전 반세기 동안 로보틱스가 <strong>내비게이션(Navigation)</strong>을 어떻게 정의하고 풀어 왔는지 짚어야 한다.
+          이동 로봇에게 내비게이션은 결국 세 가지 질문에 매 순간 답하는 문제다.
+        </p>
+
+        <figure class="motion-stage" data-motion="part0">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 00 · COORDINATE VS LANGUAGE</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01 · LOCALIZATION</div>
+            <h4 class="pillar-title">나는 지금 어디에 있는가?</h4>
+            <p class="pillar-desc">바퀴 오도메트리, IMU, LiDAR·카메라 관측을 결합해 노이즈 속에서 로봇의 위치와 자세(pose)를 추정한다.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02 · MAPPING</div>
+            <h4 class="pillar-title">세상은 어떻게 생겼는가?</h4>
+            <p class="pillar-desc"><span class="term" data-term="occupancy-grid">점유 격자 지도</span>, 3D 포인트 클라우드, 혹은 장소 간 연결 위상(Topology)으로 공간 구조를 기록한다.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03 · PLANNING &amp; CONTROL</div>
+            <h4 class="pillar-title">목표까지 어떻게 갈 것인가?</h4>
+            <p class="pillar-desc">전역 최단 경로를 탐색하고(A* 등), 동역학 제약과 장애물을 피해 바퀴·관절 속도 명령으로 실행한다.</p>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/DM0dpHLhtX0"
+                title="Google Cartographer 3D SLAM Demo"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 0.1 · Google Cartographer 3D SLAM (0:58)</strong>
+              독일 박물관(Deutsches Museum) 백팩 데이터셋에서 실시간 6-DoF 위치 추정과 3D 점유 지도를 구축하는 고전 SLAM의 대표 장면.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/axvemCE_lLE"
+                title="ROS 2 Nav2 Navigation Demo"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 0.2 · ROS 2 Nav2 Autonomous Navigation (0:57)</strong>
+              실제 실내 로봇이 RViz 코스트맵·전역 경로 계획·실시간 장애물 회피 제어로 목표 좌표까지 주행하는 표준 Nav2 스택 데모.
+            </figcaption>
+          </figure>
+        </div>
+
+        <blockquote class="thesis-quote">
+          <strong>고전 내비게이션의 성취와 경계:</strong> 1968년 A*부터 2000년대 확률적 <span class="term" data-term="slam">SLAM</span>에 이르기까지,
+          로보틱스는 <strong>알려진 좌표 $(x, y, \theta)$까지 충돌 없이 이동하는 기하 문제</strong>를 정밀하게 정식화했다.
+          그러나 사람은 목표를 좌표로 주지 않는다. <em>"복도 끝 유리문 왼쪽 회의실"</em>이라는 비정형 언어 지시를 기하 제어 스택에 연결하는 지점에서 시맨틱 내비게이션과 VLN이 출발한다.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 0.1</span> 온라인 SLAM 사후 확률과 Log-Odds 점유 지도</div>
+              <p>로봇의 시각 $t$ 자세를 $x_t \in SE(2)$, 환경 지도를 $m$, 제어 입력을 $u_{1:t}$, 센서 관측을 $z_{1:t}$라 할 때, 고전 온라인 SLAM은 결합 사후 확률을 순차적으로 추정한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\begin{aligned} p(x_t, m \mid z_{1:t}, u_{1:t}) &\propto p(z_t \mid x_t, m) \\ &\quad \cdot \int p(x_t \mid x_{t-1}, u_t)\, p(x_{t-1}, m \mid z_{1:t-1}, u_{1:t-1})\, dx_{t-1} \end{aligned}$$</div>
+                <span class="eq-num">(0.1)</span>
+              </div>
+              <p>격자 지도 $m = \{m_i\}$에서 각 셀의 점유 확률은 수치적 안정성을 위해 로그-오즈(log-odds) 덧셈으로 갱신한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$l_t(m_i) = l_{t-1}(m_i) + \log \frac{p(m_i \mid z_t, x_t)}{1 - p(m_i \mid z_t, x_t)} - l_0$$</div>
+                <span class="eq-num">(0.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">실전 공학 노트 · 타임스케일 계층</span>
+              고전 자율 주행 스택은 의사결정(초~분) → 전역 계획(100ms~초, A*) → 국소 궤적 최적화(10~100ms, DWA/MPC) → 저수준 제어(kHz, Pure Pursuit/PID)로 주기를 분리한다. 이 계층 분리는 3부의 <strong>DualVLN</strong>에서도 그대로 되살아난다.
+            </div>
+            <div class="sidenote warn">
+              <span class="sidenote-label">제어 공식 · Pure Pursuit</span>
+              전방 주시 거리 $L_d$ 위의 경로점과 차량 헤딩 사이 각도가 $\alpha$일 때, 목표 곡률은 $\kappa = \frac{2\sin\alpha}{L_d}$로 닫힌 형태(closed-form)로 결정된다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 0.1 · 고전 기하 내비게이션 제어 루프 (Occupancy + A* + Pure Pursuit)</span>
+            <span class="venue-tag">Classical Stack</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">입력:</span> 목표 좌표 $g = (x_g, y_g)$, 센서 스트림 $z_t$, 초기 로그-오즈 지도 $l_0$</div>
+          <div class="alg-line"><span class="alg-kw">while</span> $\|x_t - g\|_2 > \epsilon_{\text{goal}}$ <span class="alg-kw">do</span></div>
+          <div class="alg-block">
+            <div class="alg-line">$\hat{x}_t \leftarrow \text{Localize}(\hat{x}_{t-1}, u_{t-1}, z_t)$ <span class="alg-cmt">// EKF / Particle Filter / LiDAR Odometry</span></div>
+            <div class="alg-line">$l_t \leftarrow \text{UpdateLogOdds}(l_{t-1}, \hat{x}_t, z_t)$ <span class="alg-cmt">// 식 (0.2) 점유 격자 갱신</span></div>
+            <div class="alg-line">$\mathcal{P} \leftarrow \text{AStar}(l_t, \hat{x}_t, g)$ with $f(n) = g(n) + h(n)$ <span class="alg-cmt">// 충돌 없는 전역 경로</span></div>
+            <div class="alg-line">$p_{\text{look}} \leftarrow \text{LookaheadPoint}(\mathcal{P}, \hat{x}_t, L_d), \quad \kappa_t \leftarrow \frac{2\sin\alpha}{L_d}$ <span class="alg-cmt">// Pure Pursuit 조향 곡률</span></div>
+            <div class="alg-line">로봇에 속도 명령 $(v_t, \omega_t = v_t \kappa_t)$ 인가</div>
+          </div>
+          <div class="alg-line"><span class="alg-kw">return</span> <span class="alg-kw">STOP</span></div>
+        </div>
+
+        <p>
+          딥러닝 이전의 내비게이션은 크게 네 개의 기둥 위에 세워졌다.
+          1968년 Shakey the Robot 프로젝트에서 탄생한 <a class="cite-pill" href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener">A* Search (1968)</a>는 휴리스틱 기반 전역 경로 계획의 표준이 되었고,
+          <a class="cite-pill" href="https://doi.org/10.1109/2.30720" target="_blank" rel="noopener">Occupancy Grids (1989)</a>와 <a class="cite-pill" href="https://mitpress.mit.edu/9780262201629/probabilistic-robotics/" target="_blank" rel="noopener">Probabilistic Robotics (2005)</a>는
+          불확실한 센서로도 지도를 만들고 자기 위치를 찾는 확률적 SLAM의 문법을 완성했다.
+          제어 쪽에서는 1991년 Amidi와 Thorpe의 <strong>Integrated Mobile Robot Control</strong>이 <span class="term" data-term="pure-pursuit">Pure Pursuit</span> 경로 추종을 정립했고,
+          공간 표상 쪽에서는 <a class="cite-pill" href="https://doi.org/10.1016/S0004-3702(00)00017-5" target="_blank" rel="noopener">Spatial Semantic Hierarchy (1991/2000)</a>가
+          "로봇도 사람처럼 기하 지도뿐 아니라 위상과 의미 계층으로 공간을 기억해야 한다"는 통찰을 일찍이 제시했다.
+          2016년 <a class="cite-pill" href="https://doi.org/10.1109/TRO.2016.2624754" target="_blank" rel="noopener">Past, Present, and Future of SLAM (T-RO 2016)</a>은 기하학적 SLAM의 성숙을 선언하며 다음 시대의 과제로 <strong>시맨틱 이해(Semantic Perception)</strong>를 지목했다.
+        </p>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag">IEEE TSSC 1968</span>
+                <span class="venue-tag">전역 경로 계획</span>
+              </div>
+              <h4><a href="https://doi.org/10.1109/TSSC.1968.300136" target="_blank" rel="noopener">A* Search: Heuristic Minimum Cost Paths</a></h4>
+              <p class="paper-authors">Peter E. Hart, Nils J. Nilsson, Bertram Raphael (SRI Shakey)</p>
+              <p class="paper-summary">이동 비용 <code>g(n)</code>과 목표까지의 휴리스틱 <code>h(n)</code>을 결합해 그래프 위 최적 경로를 탐색하는 알고리즘을 정식화했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 오늘날의 위상 그래프 플래너와 하이브리드 VLN 로컬 플래너 밑바닥에도 여전히 A* 계열 탐색이 살아 있다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag">IEEE Computer 1989 · MIT Press 2005</span>
+                <span class="venue-tag">확률적 SLAM</span>
+              </div>
+              <h4><a href="https://doi.org/10.1109/2.30720" target="_blank" rel="noopener">Occupancy Grids</a> &amp; <a href="https://mitpress.mit.edu/9780262201629/probabilistic-robotics/" target="_blank" rel="noopener">Probabilistic Robotics</a></h4>
+              <p class="paper-authors">Alberto Elfes (1989) · Sebastian Thrun, Wolfram Burgard, Dieter Fox (2005)</p>
+              <p class="paper-summary">공간을 확률적 점유 격자로 표현하고, 베이즈 필터·파티클 필터·SLAM으로 불확실한 현실 세계에서의 위치 추정과 매핑을 통합했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "센서는 늘 틀린다"는 전제 위에서 기하학적 내비게이션 스택(ROS Nav2 등)의 표준 아키텍처를 완성했다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag">SPIE 1991 · AI 2000</span>
+                <span class="venue-tag">제어 &amp; 공간 위계</span>
+              </div>
+              <h4><a href="https://doi.org/10.1016/S0004-3702(00)00017-5" target="_blank" rel="noopener">Spatial Semantic Hierarchy (SSH)</a> &amp; Pure Pursuit</h4>
+              <p class="paper-authors">Benjamin Kuipers (1991/2000) · Omead Amidi, Charles E. Thorpe (1991)</p>
+              <p class="paper-summary">Amidi &amp; Thorpe는 실차 경로 추종(Pure Pursuit)을 정립했고, Kuipers는 감각→제어→위상→기하로 이어지는 공간 인지 위계를 제안했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> SSH의 위상-기하 분리 사상은 25년 뒤 Mobility VLA·ReMEmbR·JanusVLN 같은 메모리 아키텍처로 그대로 이어진다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag">IEEE T-RO 2016</span>
+                <span class="venue-tag">시맨틱 시대의 예고</span>
+              </div>
+              <h4><a href="https://doi.org/10.1109/TRO.2016.2624754" target="_blank" rel="noopener">Past, Present, and Future of SLAM</a></h4>
+              <p class="paper-authors">Cesar Cadena, Luca Carlone, Davide Scaramuzza, John J. Leonard 외</p>
+              <p class="paper-summary">기하학적 SLAM의 수십 년 역사를 집대성하고, "Robust-Perception Age"와 의미론적 공간 이해(Semantic SLAM)로의 도약을 예고했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "어디가 벽인지는 이제 안다. 이제 저 방이 부엌인지, 저 물체가 의자인지 이해해야 한다" — VLN으로 넘어가는 분수령이다.</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>고전 기하 내비게이션 (1968–2016)</th>
+                <th>언어·시맨틱 내비게이션 / VLN (2018–2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>목표 지정 (Goal)</strong></td>
+                <td>정확한 2D/3D 좌표 <code>(x, y, θ)</code></td>
+                <td>자연어 지시, 목표 이미지, 약도·평면도</td>
+              </tr>
+              <tr>
+                <td><strong>핵심 환경 가정</strong></td>
+                <td>사전 구축된 기하 지도 또는 정적 구조</td>
+                <td>처음 가보는 미지(Unseen) 공간 + 시맨틱 상식 추론</td>
+              </tr>
+              <tr>
+                <td><strong>주요 표상</strong></td>
+                <td>점유 격자(Occupancy Grid), 3D 포인트 클라우드</td>
+                <td>위상 그래프, VLM 토큰, 시맨틱/4D 메모리</td>
+              </tr>
+              <tr>
+                <td><strong>주요 병목</strong></td>
+                <td>센서 노이즈, 드리프트, 동적 장애물 회피</td>
+                <td>언어-시각 그라운딩, 갈림길 바인딩, 추론 지연·Embodied Gap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="study-panel" data-study="part0"></div>
+      </section>
+
+      <!-- PART 1 -->
+      <section class="section-block" id="part-1">
+        <div class="section-kicker">PART 01 · 2018–2021</div>
+        <h2>문제의 탄생: 이산 그래프에서 연속 공간으로</h2>
+        <p class="section-lead">
+          "계단을 올라가서 왼쪽 침실을 지나 욕실 앞에서 멈춰." 사람에게는 3초면 이해되는 이 지시를 로봇이 3D 실내에서 수행하게 만드는 것이
+          <strong>Vision-and-Language Navigation(VLN)</strong>의 출발점이다.
+        </p>
+
+        <figure class="motion-stage" data-motion="part1">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 01 · NAV-GRAPH VS CONTINUOUS</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <blockquote class="thesis-quote">
+          <strong>첫 번째 전환점:</strong> 초기 VLN 모델은 시뮬레이터에서 70% 가까이 성공하다가,
+          <span class="term" data-term="nav-graph">내비게이션 그래프</span>를 없애자마자 성능이 반토막 났다.
+          그래프라는 편리한 추상화가 물리 세계의 난제를 통째로 가리고 있었기 때문이다.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 1.1</span> VLN 정책 정식화와 SPL 평가 지표</div>
+              <p>자연어 지시 시퀀스 $I = (w_1, \dots, w_L)$와 누적 일인칭 관측 $o_{1:t}$가 주어질 때, VLN 정책 $\pi_\theta$는 매 스텝 행동 분포를 예측한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\begin{aligned} a_t &\sim \pi_\theta(a_t \mid I, o_{1:t}, a_{1:t-1}) \\ a_t &\in \begin{cases} \mathcal{N}(v_t) \cup \{\text{STOP}\} & (\text{R2R 이산}) \\ \{\text{FWD } 0.25\text{m}, \text{L } 15^\circ, \text{R } 15^\circ, \text{STOP}\} & (\text{VLN-CE 연속}) \end{cases} \end{aligned}$$</div>
+                <span class="eq-num">(1.1)</span>
+              </div>
+              <p>단순 성공 여부 $S_i \in \{0, 1\}$의 허점을 막기 위해, 최단 경로 길이 $\ell_i$ 대비 실제 주행 거리 $p_i$를 가중한 SPL을 표준 지표로 사용한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\text{SPL} = \frac{1}{N} \sum_{i=1}^{N} S_i \frac{\ell_i}{\max(p_i, \ell_i)}$$</div>
+                <span class="eq-num">(1.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">실전 공학 노트 · 지평선 폭발</span>
+              이산 R2R에서 평균 5~6 스텝인 경로가 VLN-CE 연속 공간에서는 55~100 스텝 이상으로 늘어난다. 행동 공간의 크기는 줄어들지만, 오차 누적(compounding error)과 문틀 충돌 확률이 기하급수적으로 커진다.
+            </div>
+            <div class="sidenote warn">
+              <span class="sidenote-label">지표 주의 · SPL vs nDTW</span>
+              SPL은 목표 반경(보통 3m) 도착만 검증하므로 지시와 다른 복도로 돌아가도 점수를 얻는다. 경로 충실도까지 보려면 <strong>RxR</strong>에서 강조한 nDTW(normalized Dynamic Time Warping)를 함께 봐야 한다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 1.1 · Waypoint-Based VLN-CE 계층 추론 (Krantz et al., ICCV 2021)</span>
+            <span class="venue-tag indigo">Hierarchical VLN</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">입력:</span> 지시 $I$, 파노라마 RGB-D 관측 $o_t$, 웨이포인트 예측기 $f_{\text{wp}}$, 고수준 정책 $\pi_{\text{nav}}$</div>
+          <div class="alg-line"><span class="alg-kw">for</span> $k = 1, \dots, K_{\max}$ <span class="alg-kw">do</span></div>
+          <div class="alg-block">
+            <div class="alg-line">$\mathcal{C}_k = \{(\Delta r_j, \Delta \theta_j)\}_{j=1}^{M} \leftarrow f_{\text{wp}}(o_t)$ <span class="alg-cmt">// 근방 충돌 없는 후보 웨이포인트 $M$개 예측</span></div>
+            <div class="alg-line">$j^* \leftarrow \arg\max_{j \in \{0,\dots,M\}} \pi_{\text{nav}}(j \mid I, \mathcal{H}_{k-1}, \mathcal{C}_k)$ <span class="alg-cmt">// $j=0$은 STOP</span></div>
+            <div class="alg-line"><span class="alg-kw">if</span> $j^* = 0$ <span class="alg-kw">then break</span></div>
+            <div class="alg-line">로컬 컨트롤러로 후보 $\mathcal{C}_k[j^*]$까지 저수준 액션 시퀀스 실행 <span class="alg-cmt">// 기하 제어 분리</span></div>
+          </div>
+          <div class="alg-line"><span class="alg-kw">return</span> 최종 정지 위치</div>
+        </div>
+
+        <p>
+          2018년 <a class="cite-pill" href="https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html" target="_blank" rel="noopener">R2R (CVPR 2018)</a>는
+          실제 건물 스캔 데이터셋인 <a class="cite-pill" href="https://doi.org/10.1109/3DV.2017.00081" target="_blank" rel="noopener">Matterport3D (3DV 2017)</a> 위에 파노라마 노드를 깔고,
+          에이전트가 인접 노드를 고르면 다음 위치로 <strong>순간이동</strong>하는 이산(discrete) 설정으로 VLN을 정식화했다.
+          같은 해 발표된 <a class="cite-pill" href="https://arxiv.org/abs/1807.06757" target="_blank" rel="noopener">On Evaluation of Embodied Navigation Agents (2018)</a>는
+          단순 성공률(SR)을 넘어 경로 효율까지 함께 재는 <span class="term" data-term="spl">SPL</span> 지표를 표준으로 굳혔다.
+        </p>
+
+        <p>
+          하지만 2년 뒤 <a class="cite-pill" href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/6018_ECCV_2020_paper.php" target="_blank" rel="noopener">VLN-CE (ECCV 2020)</a>가
+          "실제 로봇에게는 미리 그려진 그래프가 없다"고 선언하며 저수준 행동(<code>전진 0.25m</code>, <code>좌/우 15°</code>)으로 문제를 내리자,
+          기존 모델들은 벽에 걸리고 문틀에서 헤매기 시작했다. 이를 돌파한 것이
+          <a class="cite-pill" href="https://openaccess.thecvf.com/content/ICCV2021/html/Krantz_Waypoint_Models_for_Instruction-Guided_Navigation_in_Continuous_Environments_ICCV_2021_paper.html" target="_blank" rel="noopener">Waypoint Models (ICCV 2021)</a>로,
+          연속 공간에서도 "후보 웨이포인트를 먼저 예측하고 고수준 정책이 선택한다"는 계층적 분리가 이후 수년간 표준으로 자리 잡았다.
+        </p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2004.02857v2/figures/vlnoft-setting.png" alt="VLN-CE Continuous Environment Setting" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 1.1 · VLN-CE (ECCV 2020)</strong> 미리 정의된 그래프 없이 1인칭 시각 관측과 저수준 연속 행동만으로 3D 공간을 주행하는 문제 설정.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2004.02857v2" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/nzDmAA_EcB0"
+              title="VLN-CE Continuous Environments Examples"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 1.1 · VLN-CE 연속 공간 주행 예시 (ECCV 2020 공식 데모)</strong>
+            1인칭 RGB-D 시점과 탑다운 경로 지도를 나란히 보며, 그래프 없는 연속 3D 환경에서 저수준 행동으로 자연어 지시를 수행하는 장면.
+          </figcaption>
+        </figure>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">CVPR 2018</span>
+                <span class="venue-tag">이산 VLN 출발점</span>
+              </div>
+              <h4><a href="https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html" target="_blank" rel="noopener">R2R: Room-to-Room</a></h4>
+              <p class="paper-authors">Peter Anderson, Qi Wu, Anton van den Hengel 외</p>
+              <p class="paper-summary">Matterport3D 파노라마 그래프 위에서 자연어 지시 따르기 태스크와 베이스라인을 정립했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 그래프 추상화가 연구를 빠르게 키웠지만, 동시에 물리 제어 문제를 가려버린 양날의 검이었다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">ECCV 2020</span>
+                <span class="venue-tag">연속 공간 전환</span>
+              </div>
+              <h4><a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/6018_ECCV_2020_paper.php" target="_blank" rel="noopener">VLN-CE: Beyond the Nav-Graph</a></h4>
+              <p class="paper-authors">Jacob Krantz, Erik Wijmans, Dhruv Batra, Stefan Lee 외</p>
+              <p class="paper-summary">미리 정의된 그래프를 제거하고 Habitat 시뮬레이터의 연속 3D 공간으로 VLN을 옮겼다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 이산→연속 전환만으로 지평선(horizon)이 수십 배 길어지며, 이후 모든 실로봇 VLN의 기준선이 됐다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">EMNLP 2020</span>
+                <span class="venue-tag">다국어·시공간 정렬</span>
+              </div>
+              <h4><a href="https://aclanthology.org/2020.emnlp-main.356/" target="_blank" rel="noopener">RxR: Room-Across-Room</a></h4>
+              <p class="paper-authors">Alexander Ku, Peter Anderson, Jason Baldridge 외</p>
+              <p class="paper-summary">영어·힌디어·텔루구어 지시와 화자의 시선(pose trace)을 밀집 정렬해 최단경로 편향을 깨뜨렸다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "언어의 어느 구절이 공간의 어느 장면에 대응하는가"라는 시공간 그라운딩의 중요성을 정면으로 드러냈다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag indigo">ICCV 2021</span>
+                <span class="venue-tag">계층적 웨이포인트</span>
+              </div>
+              <h4><a href="https://openaccess.thecvf.com/content/ICCV2021/html/Krantz_Waypoint_Models_for_Instruction-Guided_Navigation_in_Continuous_Environments_ICCV_2021_paper.html" target="_blank" rel="noopener">Waypoint Models for VLN-CE</a></h4>
+              <p class="paper-authors">Jacob Krantz, Dhruv Batra, Stefan Lee 외</p>
+              <p class="paper-summary">연속 공간에서 후보 웨이포인트를 예측하고 저수준 컨트롤러로 이동하는 2단계 구조를 정립했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "무엇을 고수준(의미)에 두고 무엇을 저수준(기하·제어)에 둘 것인가"라는 설계 분리의 원형이 됐다.</div>
+          </article>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-kicker">깊이 보기 · DESIGN NOTE 01</div>
+          <p class="quiz-q">같은 R2R 지시를 수행할 때, Nav-Graph(이산)에서 5스텝이면 끝나는 경로가 VLN-CE(연속)에서는 왜 50~100스텝 이상으로 늘어나며 무엇이 달라지는가?</p>
+          <button class="quiz-toggle" type="button" data-quiz-btn>해설 보기</button>
+          <div class="quiz-answer">
+            Nav-Graph에서는 한 번의 선택이 약 2~3m 이동과 방향 정렬을 동시에 해결해 주지만, VLN-CE에서는 0.25m 전진과 15° 회전을 매 스텝 조합해야 한다.
+            그 결과 <strong>① 크레딧 할당(credit assignment)이 길어지고</strong>, <strong>② 한 번의 오차가 벽 충돌·시야 이탈로 누적(compounding error)</strong>되며,
+            <strong>③ 좁은 문틀 통과 같은 기하적 제약</strong>을 언어 정책이 직접 감당해야 한다. 이후 연구들이 웨이포인트 예측, BEV/프론티어 맵, 혹은 Dual-System 제어로 문제를 분해하는 근본 이유다.
+          </div>
+        </div>
+
+        <div class="study-panel" data-study="part1"></div>
+      </section>
+
+      <!-- PART 2 -->
+      <section class="section-block" id="part-2">
+        <div class="section-kicker">PART 02 · 2024–2026</div>
+        <h2>파운데이션 모델의 진입: Zero-Shot 지도에서 Navigation VLA로</h2>
+        <p class="section-lead">
+          2023년 <a class="cite-pill" href="https://proceedings.mlr.press/v229/zitkovich23a.html" target="_blank" rel="noopener">RT-2 (CoRL 2023)</a>와
+          2025년 <a class="cite-pill" href="https://www.roboticsproceedings.org/rss21/p010.html" target="_blank" rel="noopener">π₀ (RSS 2025)</a>가 조작(manipulation)에서
+          <span class="term" data-term="vla">VLA(Vision-Language-Action)</span> 시대를 열었다면, 내비게이션에서는
+          <strong>① VLM을 지도 위에 얹는 Zero-Shot 흐름</strong>과 <strong>② 비디오·멀티모달 입력에서 바로 행동을 생성하는 Navigation VLA 흐름</strong>이 빠르게 합류했다.
+        </p>
+
+        <figure class="motion-stage" data-motion="part2">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 02 · OMNI-MODAL NAVIGATION VLA</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <blockquote class="thesis-quote callout-teal">
+          <strong>패러다임 전환:</strong> 과거에는 R2R 데이터셋으로만 학습한 특화 네트워크가 주류였다.
+          2024년 이후에는 <strong>웹 규모 시각-언어 상식(VLM)</strong>을 가져와 <strong>실제 4족·바퀴·드론 로봇의 행동 공간</strong>에 어떻게 연결할지가 핵심 문제로 바뀌었다.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 2.1</span> Zero-Shot 프론티어 가치 지도(VLFM)와 Omni-Modal Navigation VLA</div>
+              <p><strong>VLFM</strong>은 깊이 기반 2D 점유 지도에서 미탐색 경계(프론티어) $f_k$를 추출하고, VLM 시각-언어 임베딩 코사인 유사도로 시맨틱 가치 지도를 갱신한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$V(f_k) = \frac{\phi_{\text{img}}(o_t)^\top \phi_{\text{txt}}(g)}{\|\phi_{\text{img}}(o_t)\|\,\|\phi_{\text{txt}}(g)\|}, \qquad f^* = \arg\max_{f_k \in \mathcal{F}_t} V(f_k)$$</div>
+                <span class="eq-num">(2.1)</span>
+              </div>
+              <p>반면 <strong>OmniVLA · NavFoM</strong> 같은 Navigation VLA는 언어 $I$, 목표 이미지 $o_g$, 2D 포즈 $\mathbf{p}_g$ 등 임의 모달리티 $g_m$을 조건으로 연속 액션 청크 $a_{t:t+H-1}$을 직접 생성한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$a_{t:t+H-1} \sim p_\theta\!\left(a_{t:t+H-1} \mid o_{t-k:t},\, g_m\right), \qquad g_m \subseteq \{I,\, o_g,\, \mathbf{p}_g\}$$</div>
+                <span class="eq-num">(2.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">실전 공학 노트 · 인터페이스 선택</span>
+              <strong>NaVILA</strong>가 4족 로봇에서 성공한 핵심은 VLM에게 관절 토크가 아니라 <code>"앞으로 75cm, 좌회전 30°"</code> 같은 중간 언어 명령을 뱉게 하고, 저수준 RL 보행 정책에 균형 제어를 위임한 인터페이스 설계다.
+            </div>
+            <div class="sidenote warn">
+              <span class="sidenote-label">토큰 병목 · 비디오 압축</span>
+              매 프레임 256~576개 비전 토큰을 쌓으면 수십 초 만에 컨텍스트가 포화된다. <strong>Uni-NaVid</strong>는 온라인 시공간 토큰 병합으로 과거 프레임을 압축해 실시간 추론을 유지한다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">ICRA 2024</span>
+                <span class="venue-tag">Zero-Shot Frontier</span>
+              </div>
+              <h4><a href="https://doi.org/10.1109/ICRA57147.2024.10610712" target="_blank" rel="noopener">VLFM: Vision-Language Frontier Maps</a></h4>
+              <p class="paper-authors">Naoki Yokoyama, Sehoon Ha, Dhruv Batra 외</p>
+              <p class="paper-summary">깊이 기반 점유 지도의 프론티어에 VLM 코사인 유사도 점수를 입혀, 추가 학습 없이 Zero-Shot 목표 탐색을 구현했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 고전 기하 맵(Occupancy + Frontier)과 최신 VLM 시맨틱 스코어 결합의 가장 깔끔한 기준점이다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">CoRL 2024 / PMLR 2025</span>
+                <span class="venue-tag">Long-Context VLM</span>
+              </div>
+              <h4><a href="https://proceedings.mlr.press/v270/xu25b.html" target="_blank" rel="noopener">Mobility VLA</a></h4>
+              <p class="paper-authors">Zhuo Xu, Dhruv Shah, Sergey Levine, Jie Tan 외 (Google DeepMind)</p>
+              <p class="paper-summary">환경 투어 영상 전체를 Long-Context VLM에 넣어 목표 프레임을 찾고, 위상 그래프(Topological Graph)로 실제 주행을 연결했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 긴 컨텍스트 창 자체가 '비디오 메모리' 역할을 하며, 고수준 추론과 위상 경로 계획의 역할 분담을 보여준다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">RSS 2025</span>
+                <span class="venue-tag">Unified Video VLA</span>
+              </div>
+              <h4><a href="https://www.roboticsproceedings.org/rss21/p013.html" target="_blank" rel="noopener">Uni-NaVid</a></h4>
+              <p class="paper-authors">Jiazhao Zhang, Zhizheng Zhang, He Wang 외</p>
+              <p class="paper-summary">단일 비디오 기반 VLA로 VLN, ObjectNav, Embodied QA, 인간 추적을 통합하고 온라인 토큰 병합으로 실시간성을 확보했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 태스크별로 쪼개져 있던 내비게이션 벤치마크를 '하나의 비디오-언어-행동 모델'로 묶기 시작한 분기점이다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">RSS 2025</span>
+                <span class="venue-tag">Legged Robot VLA</span>
+              </div>
+              <h4><a href="https://roboticsproceedings.org/rss21/p018.html" target="_blank" rel="noopener">NaVILA</a></h4>
+              <p class="paper-authors">An-Chieh Cheng, Jan Kautz, Sifei Liu, Xiaolong Wang 외</p>
+              <p class="paper-summary">VLA가 "앞으로 75cm, 좌회전 30°" 같은 중간 언어 명령을 내리고, RL 기반 보행 정책이 4족 로봇의 관절을 제어한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 실제 4족 로봇에서 VLN을 돌릴 때, 중간 행동 인터페이스(Mid-level Action)가 왜 강력한지 입증했다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">ICLR 2026</span>
+                <span class="venue-tag">Cross-Embodiment</span>
+              </div>
+              <h4><a href="https://pku-epic.github.io/NavFoM-Web/" target="_blank" rel="noopener">NavFoM: Embodied Navigation Foundation Model</a></h4>
+              <p class="paper-authors">Jiazhao Zhang, Fei Gao, Qi Wu, He Wang 외</p>
+              <p class="paper-summary">사족보행, 바퀴, 드론 등 서로 다른 로봇 형태와 멀티뷰·장기 시계열을 단일 파운데이션 모델로 통합한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 단일 로봇 전용 정책에서 범용 Cross-Embodiment 내비게이션 파운데이션 모델로의 확장을 대표한다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag teal">ICRA 2026</span>
+                <span class="venue-tag">Omni-Modal VLA</span>
+              </div>
+              <h4><a href="https://prism.robotics.princeton.edu/publications/omnivla-omni-modal-vision-language-action-model-robot-navigation" target="_blank" rel="noopener">OmniVLA</a></h4>
+              <p class="paper-authors">Noriaki Hirose, Catherine Glossop, Dhruv Shah, Sergey Levine</p>
+              <p class="paper-summary">자연어, 목표 이미지, 2D 포즈 등 임의의 목표 모달리티를 하나의 Navigation VLA로 처리해 실세계 주행 일반화를 끌어올렸다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 언어만으로는 모호하고 좌표만으로는 불친절하다. 실전 로봇은 멀티모달 목표 지정을 함께 받아들여야 한다.</div>
+          </article>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2312.03275v1/figures/overview_v1.jpg" alt="VLFM Architecture Overview" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 2.1 · VLFM (ICRA 2024)</strong> RGB-D와 오도메트리로 점유 프론티어를 추출하고 VLM 코사인 유사도 가치 지도(Value Map)로 목표 방향을 선택하는 Zero-Shot 파이프라인.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2312.03275v1" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://pku-epic.github.io/NavFoM-Web/static/images/pipeline.jpg" alt="NavFoM Embodied Navigation Foundation Model Pipeline" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 2.2 · NavFoM (ICLR 2026)</strong> 시간-시점 지시자(TVI) 토큰으로 멀티뷰·장기 시계열 관측을 정렬해 QA와 연속 궤적 예측을 단일 파운데이션 모델로 통합한 구조.</span>
+            <a class="fig-src-link" href="https://pku-epic.github.io/NavFoM-Web/" target="_blank" rel="noopener">프로젝트 페이지 ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/-Tof__Q8_5s"
+                title="Mobility VLA — Google DeepMind"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 2.1 · Mobility VLA (Google DeepMind)</strong>
+              사전 투어 영상을 통째로 넣은 Long-Context VLM과 위상 그래프를 결합해 실제 건물에서 멀티모달 지시를 수행하는 데모.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/QsF5x3m_p7U"
+                title="NaVILA — Legged Robot VLA for Navigation"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 2.2 · NaVILA (RSS 2025 · 4족 보행 VLA)</strong>
+              VLA의 중간 언어 이동 명령과 RL 보행 제어를 결합해 실제 4족 로봇이 실내외를 보행 탐색하는 시연.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>접근 축</th>
+                <th>대표 모델</th>
+                <th>공간 표상 (Memory / Map)</th>
+                <th>행동 출력 (Action Interface)</th>
+                <th>한 줄 정리</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zero-Shot + Map</strong></td>
+                <td>VLFM (2024)</td>
+                <td>2D 점유 지도 + 프론티어 가치 지도</td>
+                <td>프론티어 웨이포인트 → 로컬 플래너</td>
+                <td>추가 학습 없이 VLM 상식을 고전 지도에 결합</td>
+              </tr>
+              <tr>
+                <td><strong>Long-Context + Graph</strong></td>
+                <td>Mobility VLA (2025)</td>
+                <td>사전 투어 영상 + 위상 그래프</td>
+                <td>목표 노드 선택 → 그래프 추종</td>
+                <td>긴 컨텍스트를 '사전 기억'으로 활용</td>
+              </tr>
+              <tr>
+                <td><strong>End-to-End Video VLA</strong></td>
+                <td>Uni-NaVid · NavFoM</td>
+                <td>압축된 온라인 비디오 토큰</td>
+                <td>이산/연속 내비게이션 액션 직접 생성</td>
+                <td>단일 모델로 다중 태스크·로봇 통합</td>
+              </tr>
+              <tr>
+                <td><strong>Hierarchical VLA</strong></td>
+                <td>NaVILA · OmniVLA</td>
+                <td>시점 히스토리 / 멀티모달 목표 조건</td>
+                <td>중간 이동 명령 또는 연속 궤적 청크</td>
+                <td>실세계 물리 로봇 제어와의 현실적 접점</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="study-panel" data-study="part2"></div>
+      </section>
+
+      <!-- PART 3 -->
+      <section class="section-block" id="part-3">
+        <div class="section-kicker">PART 03 · 2025–2026</div>
+        <h2>아키텍처의 분화: Slow-Fast, 이중 메모리, 그리고 지도·스케치 입력</h2>
+        <p class="section-lead">
+          VLM을 로봇에 그대로 얹자마자 세 가지 구조적 문제가 드러났다.
+          <strong>① VLM 추론은 초당 1~2Hz로 느린데 로봇은 10~30Hz로 움직여야 한다.</strong>
+          <strong>② 의미(무엇이 있는가)와 공간(어디에 있는가)을 같은 토큰에 섞으면 기하 감각이 무너진다.</strong>
+          <strong>③ 사람은 긴 말 대신 약도나 평면도를 손가락으로 짚어주기도 한다.</strong>
+        </p>
+
+        <figure class="motion-stage" data-motion="part3">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 03 · GROUND SLOW, MOVE FAST</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 3.1</span> 비동기 Slow-Fast 이중 시스템과 이중 암묵 메모리</div>
+              <p><strong>DualVLN</strong>은 저주파 System 2 ($f_2 \approx 1\text{–}2\text{Hz}$)와 고주파 System 1 ($f_1 \approx 10\text{–}30\text{Hz}$)을 비동기 결합해 지연과 연속 주행을 분리한다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$z_k = \text{VLM}_{\text{S2}}(I, o_{1:t_k}) \;\; (f_2), \qquad u_t = \pi_{\text{S1}}\!\left(o_t,\, z_{\lfloor t \rfloor}\right) \;\; (f_1 \gg f_2)$$</div>
+                <span class="eq-num">(3.1)</span>
+              </div>
+              <p><strong>JanusVLN</strong>은 단일 시퀀스 메모리에 의미와 기하를 섞는 대신, 두 개의 암묵 메모리 $(M_t^{\text{sem}}, M_t^{\text{spa}})$를 별도 경로로 갱신해 3D 공간 추론 손실을 막는다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$M_t^{\text{sem}} = \mathcal{U}_{\text{sem}}(M_{t-1}^{\text{sem}}, o_t^{\text{rgb}}), \qquad M_t^{\text{spa}} = \mathcal{U}_{\text{spa}}(M_{t-1}^{\text{spa}}, o_t^{\text{3D}}, \Delta T_t)$$</div>
+                <span class="eq-num">(3.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote warn">
+              <span class="sidenote-label">실전 공학 노트 · 큐 고갈 조건</span>
+              비동기 구조라도 VLM 추론 지연 $L_{\text{VLM}}$이 액션 청크 길이 $H_{\text{chunk}}$를 넘으면($L_{\text{VLM}} > H_{\text{chunk}}$) System 1 실행 큐가 바닥나 동기식 Stop-and-Go로 퇴화한다. 아래 시뮬레이터에서 임계점을 직접 확인할 수 있다.
+            </div>
+            <div class="sidenote">
+              <span class="sidenote-label">지도 입력의 수학적 이점</span>
+              <strong>FloNa · WayTrace</strong>는 모호한 장문 자연어 $I$ 대신 평면도/도심 지도 $M_{\text{prior}}$를 조건에 추가해, 미지 공간의 전역 토폴로지 탐색 엔트로피를 크게 줄인다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 3.1 · 비동기 Slow-Fast DualVLN 제어 루프</span>
+            <span class="venue-tag indigo">Dual-System Async</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">공유 버퍼:</span> 최신 System 2 잠재 목표 $z_{\text{goal}}$, 실행 타임스탬프 $\tau_{\text{stamp}}$</div>
+          <div class="alg-line"><span class="alg-kw">Thread 1 (System 2 · Slow, 1–2 Hz):</span></div>
+          <div class="alg-block">
+            <div class="alg-line"><span class="alg-kw">while</span> 주행 중 <span class="alg-kw">do</span></div>
+            <div class="alg-block">
+              <div class="alg-line">스냅샷 $(o_t, \hat{x}_t)$ 획득 후 VLM 그라운딩으로 $(z_{\text{goal}}, p_{\text{stop}}) \leftarrow \text{VLM}_{\text{S2}}(I, M_t, o_t)$</div>
+              <div class="alg-line">원자적(atomic) 버퍼 갱신: $(z_{\text{goal}}, \tau_{\text{stamp}} \leftarrow t)$ <span class="alg-cmt">// 비동기 잠금 최소화</span></div>
+            </div>
+          </div>
+          <div class="alg-line"><span class="alg-kw">Thread 2 (System 1 · Fast, 20 Hz):</span></div>
+          <div class="alg-block">
+            <div class="alg-line"><span class="alg-kw">while</span> $p_{\text{stop}} < \tau_{\text{stop}}$ <span class="alg-kw">do</span></div>
+            <div class="alg-block">
+              <div class="alg-line">지연 경과 $\Delta\tau = t - \tau_{\text{stamp}}$ 보정 후 국소 장애물 회피 궤적 $u_t \leftarrow \pi_{\text{S1}}(o_t, z_{\text{goal}}, \Delta\tau)$</div>
+              <div class="alg-line">베이스 컨트롤러에 $u_t$ 즉시 인가 <span class="alg-cmt">// VLM 추론 중에도 정지하지 않음</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag indigo">ICLR 2026</span>
+                <span class="venue-tag">Dual-System</span>
+              </div>
+              <h4><a href="https://hub.hku.hk/handle/10722/375417" target="_blank" rel="noopener">DualVLN: Ground Slow, Move Fast</a></h4>
+              <p class="paper-authors">Meng Wei, Tai Wang, Jiangmiao Pang, Xihui Liu 외</p>
+              <p class="paper-summary">느린 <span class="term" data-term="dual-system">System 2</span>(VLM 언어·목표 그라운딩)와 빠른 System 1(연속 궤적 제어)을 비동기로 분리해 정확도와 주행 속도를 동시에 잡았다. (연계: <a href="https://github.com/InternRobotics/StreamVLN" target="_blank" rel="noopener">StreamVLN, ICRA 2026</a>)</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 거대한 VLM 하나가 매 0.1초마다 바퀴 속도를 직접 뱉으면 안 되는 이유를 가장 명쾌하게 풀어낸 구조다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag indigo">ICLR 2026</span>
+                <span class="venue-tag">Dual Implicit Memory</span>
+              </div>
+              <h4><a href="https://arxiv.org/abs/2509.22548" target="_blank" rel="noopener">JanusVLN: Decoupling Semantics &amp; Spatiality</a></h4>
+              <p class="paper-authors">Shuang Zeng, Shichao Xie, Xing Wei 외</p>
+              <p class="paper-summary">시각 의미 메모리와 3D 공간 기하 메모리를 이중 암묵 메모리로 분리해, VLM의 고질적 약점인 공간 추론 손실을 줄였다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> VLM이 "소파가 보인다(의미)"는 잘 맞히면서도 "소파 뒤 1.5m 왼쪽 문(기하)"에 약한 이유와 해법을 짚는다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag indigo">ICLR / ICRA 2026</span>
+                <span class="venue-tag">Active RL &amp; Exploration</span>
+              </div>
+              <h4><a href="https://arxiv.org/abs/2509.25687" target="_blank" rel="noopener">OmniNav</a> &amp; <a href="https://ieeexplore.ieee.org/abstract/document/11696699" target="_blank" rel="noopener">ActiveVLN</a></h4>
+              <p class="paper-authors">Xinda Xue 외 (OmniNav) · Zekai Zhang 외 (ActiveVLN)</p>
+              <p class="paper-summary">지시를 수동적으로 따르는 단계를 넘어, 불확실한 공간에서 능동적으로 시야를 확보(Prospective Exploration)하고 멀티턴 RL로 정책을 다듬는다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 모방학습(BC)만으로는 길을 잃었을 때 복구하지 못한다. 능동 탐색과 RL 후학습이 필수인 이유를 보여준다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag indigo">AAAI 2025 · CVPR / arXiv 2026</span>
+                <span class="venue-tag">Map &amp; Floor Plan Input</span>
+              </div>
+              <h4><a href="https://ojs.aaai.org/index.php/AAAI/article/view/33601" target="_blank" rel="noopener">FloNa</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_FloVerse_Floor_Plan-Guided_Multi-Modal_Navigation_CVPR_2026_paper.html" target="_blank" rel="noopener">FloVerse</a> · <a href="https://arxiv.org/abs/2611.05129" target="_blank" rel="noopener">WayTrace</a></h4>
+              <p class="paper-authors">Jiaxin Li 외 (FloNa) · Weiqi Huang 외 (FloVerse) · Manthan Patel, Marco Hutter 외 (WayTrace)</p>
+              <p class="paper-summary">평면도 기반 실내 주행(FloNa·FloVerse)과 도심 지도→언어→궤적 계층(WayTrace)으로 언어 지시의 모호함을 지도로 보완한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 일상에서 사람은 "30m 가서 37° 돌아" 대신 <strong>건물 안내도나 지도</strong>를 보여준다. 지도-언어-시각 경로의 연결은 VLN의 자연스러운 확장이다.</div>
+          </article>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2509.22548v1/fig2_v5.png" alt="JanusVLN Dual Implicit Memory Architecture" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> RGB 스트림에서 시각-의미 특징과 공간-기하 특징을 이중 인코더로 분리해 각각 슬라이딩 윈도우 암묵 메모리에 캐싱하는 아키텍처.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2509.22548v1" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2611.05129v1/fig_overview.png" alt="WayTrace Map-to-Language-to-Trace Hierarchy" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 3.2 · WayTrace (arXiv 2026)</strong> 웹 지도 경로와 GNSS 단계 정보에서 오케스트레이터 VLM이 언어 지시를 생성하고, 트레이스 예측기와 깊이 기반 RL 정책으로 실행하는 계층 구조.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2611.05129v1" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/aAlG7gZHhe0"
+                title="DualVLN: Ground Slow, Move Fast"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 3.1 · DualVLN (ICLR 2026 · Ground Slow, Move Fast)</strong>
+              느린 System 2 VLM 추론과 빠른 System 1 제어를 비동기로 분리해 동적 장애물을 회피하며 끊김 없이 주행하는 데모.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/FrujvU8m5mU"
+                title="WayTrace — ETH Zürich RSL"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 3.2 · WayTrace (ETH Zürich RSL)</strong>
+              웹 지도·위성 지도를 원자적 언어 명령과 궤적으로 변환해 사족보행 로봇이 실제 도심을 장거리 주행하는 시연.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- INTERACTIVE LAB 1: Slow-Fast VLN Simulator -->
+        <div class="widget-box" id="lab-dual-system">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE MODEL 01 · LATENCY VS MOTION</div>
+              <h3 class="widget-title">Slow-Fast VLN 지연·주행 시뮬레이터</h3>
+              <p class="widget-desc">
+                VLM 추론 지연(<code>L_VLM</code>), 주행 속도(<code>v</code>), <span class="term" data-term="action-chunk">액션 청크</span> 길이를 조절하며
+                <strong>동기식 Stop-and-Go</strong>와 <strong>비동기 Dual-System(DualVLN)</strong>의 트레이드오프를 직접 확인할 수 있다.
+              </p>
+            </div>
+            <div class="mode-toggle" role="tablist" aria-label="아키텍처 모드">
+              <button class="mode-btn active" type="button" data-sim-mode="sync">Stop-and-Go (동기식)</button>
+              <button class="mode-btn" type="button" data-sim-mode="async">Dual-System (비동기)</button>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>VLM 추론 지연 (L_VLM)</span>
+                <span class="slider-val" id="val-latency">1.2 s</span>
+              </div>
+              <input type="range" id="sl-latency" min="0.2" max="3.0" step="0.1" value="1.2" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>로봇 주행 속도 (v)</span>
+                <span class="slider-val" id="val-speed">0.7 m/s</span>
+              </div>
+              <input type="range" id="sl-speed" min="0.2" max="1.5" step="0.1" value="0.7" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>액션 청크 길이 (H_chunk)</span>
+                <span class="slider-val" id="val-chunk">1.5 s</span>
+              </div>
+              <input type="range" id="sl-chunk" min="0.5" max="4.0" step="0.1" value="1.5" />
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">유효 주행 속도 (Effective Speed)</div>
+              <div class="kpi-value" id="kpi-eff-speed">0.39 m/s</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">정지 대기 비율 (Idle Ratio)</div>
+              <div class="kpi-value warn" id="kpi-idle">44%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">지연 중 오버슈트 위험 (Drift)</div>
+              <div class="kpi-value" id="kpi-drift">0.00 m</div>
+            </div>
+          </div>
+
+          <div class="timeline-viz">
+            <div class="timeline-row">
+              <div class="timeline-row-label">System 2 (VLM)</div>
+              <div class="timeline-track" id="track-vlm"></div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-row-label">System 1 (Base)</div>
+              <div class="timeline-track" id="track-base"></div>
+            </div>
+          </div>
+
+          <div class="sim-diagnosis" id="sim-diagnosis"></div>
+        </div>
+
+        <div class="study-panel" data-study="part3"></div>
+      </section>
+
+      <!-- PART 4 -->
+      <section class="section-block" id="part-4">
+        <div class="section-kicker">PART 04 · 2023–2026</div>
+        <h2>지속 메모리와 변하는 세계: 한 번의 에피소드를 넘어서</h2>
+        <p class="section-lead">
+          전통적인 VLN 벤치마크는 에피소드가 끝날 때마다 로봇의 기억을 완전히 지운다.
+          하지만 실제 사무실·병원·가정에서 일하는 로봇은 <strong>어제 지나간 복도를 기억</strong>해야 하고,
+          더 나아가 <strong>오늘 문이 닫혔거나 가구가 옮겨진 변화</strong>까지 갱신할 줄 알아야 한다.
+        </p>
+
+        <figure class="motion-stage" data-motion="part4">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 04 · PERSISTENT MEMORY &amp; 4D WORLD</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <blockquote class="thesis-quote callout-indigo">
+          <strong>25년 전 고전의 귀환:</strong> 2000년 Benjamin Kuipers의
+          <a href="https://doi.org/10.1016/S0004-3702(00)00017-5" target="_blank" rel="noopener">The Spatial Semantic Hierarchy (AI 2000)</a>가 제안한
+          <em>감각 → 제어 → 위상(Topological) → 기하(Metric)</em> 계층은, 오늘날 VLM 에이전트의
+          <span class="term" data-term="topological-memory">지속 메모리(Persistent Memory)</span> 설계에서 그대로 되살아나고 있다.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 4.1</span> 선택적 망각(MOON)과 동적 4D Belief 갱신</div>
+              <p>에피소드 $e$를 넘어 유지되는 위상 메모리 $\mathcal{G}_e = (\mathcal{V}_e, \mathcal{E}_e)$가 환경 변화에 오염되지 않으려면, 망각 게이트 $\gamma_t \in [0, 1]$와 시간 전이 모델 $p(m_t \mid m_{t-1})$이 필요하다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$b_t(m_t) \propto p(o_t \mid x_t, m_t) \int p(m_t \mid m_{t-1})\, b_{t-1}(m_{t-1})\, dm_{t-1}$$</div>
+                <span class="eq-num">(4.1)</span>
+              </div>
+              <p>정적 3D 벤치마크에서는 $p(m_t \mid m_{t-1}) = \delta(m_t - m_{t-1})$로 고정되지만, <strong>EvoNav-Bench · Predictive 4D Belief</strong>에서는 문·가구의 상태 전이 확률이 0이 아니다.</p>
+              <div class="eq-block">
+                <div class="eq-math">$$h_t^{\text{mem}} = (1 - \gamma_t)\odot h_{t-1}^{\text{mem}} + \gamma_t \odot \psi(o_t, x_t)$$</div>
+                <span class="eq-num">(4.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">실전 공학 노트 · 메모리 오염</span>
+              장기 메모리를 무제한으로 누적하면 <strong>오래된 관측과 새 관측이 충돌</strong>해 검색 정확도가 오히려 떨어진다. <strong>MOON</strong>은 "무엇을 기억할까"만큼 "언제 잊고 지나갈까"가 중요함을 보여준다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag amber">CVPR 2023</span>
+                <span class="venue-tag">에피소드 간 기억</span>
+              </div>
+              <h4><a href="https://openaccess.thecvf.com/content/CVPR2023/html/Krantz_Iterative_Vision-and-Language_Navigation_CVPR_2023_paper.html" target="_blank" rel="noopener">IVLN: Iterative VLN</a></h4>
+              <p class="paper-authors">Jacob Krantz, Peter Anderson, Stefan Lee, Jesse Thomason 외</p>
+              <p class="paper-summary">같은 건물에서 수십 개의 지시를 연속 수행하며 기억을 유지하는 투어형 벤치마크를 처음 제시했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "왜 로봇은 매번 같은 집을 처음 온 것처럼 헤매는가?"라는 질문으로 평생 내비게이션(Lifelong Nav)을 열었다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag amber">ICRA 2025</span>
+                <span class="venue-tag">시공간 메모리 RAG</span>
+              </div>
+              <h4><a href="https://arxiv.org/abs/2409.13682" target="_blank" rel="noopener">ReMEmbR</a></h4>
+              <p class="paper-authors">Abrar Anwar, Joydeep Biswas, Soha Pouya 외 (NVIDIA)</p>
+              <p class="paper-summary">장기 주행 중 관측을 벡터 DB 시공간 메모리로 쌓고, LLM 에이전트가 시간·장소 질의로 검색해 추론한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "아까 지나친 커피머신 옆으로 가줘"처럼 시간축이 섞인 장기 기억 질의를 다루는 실용적 패턴을 제시했다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag amber">arXiv / TPAMI 2026</span>
+                <span class="venue-tag">망각과 상상 검색</span>
+              </div>
+              <h4><a href="https://arxiv.org/abs/2610.33546" target="_blank" rel="noopener">MOON</a> &amp; <a href="https://doi.org/10.1109/TPAMI.2026.3679426" target="_blank" rel="noopener">Dream to Recall</a></h4>
+              <p class="paper-authors">Jingmeng Zhou 외 (MOON) · Yunzhe Xu 외 (TPAMI 2026)</p>
+              <p class="paper-summary">MOON은 "언제 잊고(Forget) 다음으로 넘어갈지"를 학습하고, Dream to Recall은 상상을 매개로 과거 경험을 인출한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 메모리는 무조건 많이 쌓으면 노이즈가 된다. <strong>선택적 망각</strong>과 <strong>경험 인출</strong>이 차세대 핵심이다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag amber">arXiv 2026</span>
+                <span class="venue-tag">동적 4D 환경</span>
+              </div>
+              <h4><a href="https://arxiv.org/abs/2609.08292" target="_blank" rel="noopener">EvoNav-Bench</a> &amp; <a href="https://arxiv.org/abs/2609.39166" target="_blank" rel="noopener">Predictive 4D Belief</a></h4>
+              <p class="paper-authors">Xilin Wang 외 (EvoNav-Bench) · Mingjian Gao 외 (4D Belief)</p>
+              <p class="paper-summary">물체 위치와 통로가 시간에 따라 바뀌는 환경(Evolving Worlds)에서 오래된 기억을 갱신하고 <span class="term" data-term="4d-belief">4D Belief</span>를 예측한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 정적 3D 스캔(Matterport3D)의 시대가 끝나고, 시간이 흐르는 4D 세계에서의 믿음 갱신으로 넘어가고 있다.</div>
+          </article>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2409.13682v1/figures/fig2.png" alt="ReMEmbR Spatio-Temporal Memory Architecture" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 4.1 · ReMEmbR (ICRA 2025)</strong> 비디오 캡셔닝 임베딩과 위치·시간 벡터를 벡터 DB에 구축하는 단계와, LLM 에이전트가 시공간 검색·추론을 수행하는 질의 단계.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2409.13682v1" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2609.08292v2/evolve-pipeline-v2.png" alt="EvoNav-Bench Scene Evolution Pipeline" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 4.2 · EvoNav-Bench (arXiv 2026)</strong> 이전 에피소드 궤적과 방 자산을 바탕으로 환경 변화를 생성하고 다음 단계(stage k) 목표를 샘플링하는 동적 4D 벤치마크 파이프라인.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2609.08292v2" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/JlYVBAQC0tQ"
+              title="ReMEmbR — NVIDIA Developer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 4.1 · ReMEmbR (NVIDIA · ICRA 2025)</strong>
+            Nova Carter 로봇이 대형 건물을 주행하며 시공간 벡터 메모리를 축적하고, LLM·RAG 추론으로 장기 기억 질의에 응답·주행하는 데모.
+          </figcaption>
+        </figure>
+
+        <div class="study-panel" data-study="part4"></div>
+      </section>
+
+      <!-- PART 5 -->
+      <section class="section-block" id="part-5">
+        <div class="section-kicker">PART 05 · 2025–2026</div>
+        <h2>현실의 벽: 왜 시뮬레이터의 SOTA가 복도에서 멈추는가?</h2>
+        <p class="section-lead">
+          2025~2026년 VLN 분야의 시선은 "새 모델 하나 더 제안하기"에서
+          <strong>"대체 왜 이 모델들이 실제 건물과 야외에서 무너지는가?"</strong>를 정면으로 해부하는 방향으로 이동했다.
+        </p>
+
+        <figure class="motion-stage" data-motion="part5">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 05 · WHY SIM SOTA FAILS IN REAL HALLWAYS</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>일시정지</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <blockquote class="thesis-quote">
+          <strong>핵심 진단:</strong> 실세계 VLN의 실패는 VLM이 영어를 못 알아들어서가 아니다.
+          <span class="term" data-term="embodied-gap">Embodied Gap</span>, <span class="term" data-term="stop-and-go">Stop-and-Go 루프</span>,
+          <span class="term" data-term="route-fork">갈림길 바인딩 붕괴</span>, 그리고 <strong>액션 청크 실행 불일치</strong> 같은 시스템 병목이 겹쳐 일어난다.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 5.1</span> Embodied Gap 분해와 액션 청크 위상 불일치</div>
+              <p>시뮬레이터와 현실 사이의 성능 붕괴는 <strong>관측 분포 이동(Visual Disparity)</strong>과 <strong>물리 전이 이동(Physical Disparity)</strong>의 곱으로 누적된다(<strong>VLN-PE</strong>).</p>
+              <div class="eq-block">
+                <div class="eq-math">$$P_{\text{real}}(o_t \mid s_t) \neq P_{\text{sim}}(o_t \mid s_t), \qquad T_{\text{real}}(s_{t+1} \mid s_t, a_t) \neq T_{\text{sim}}(s_{t+1} \mid s_t, a_t)$$</div>
+                <span class="eq-num">(5.1)</span>
+              </div>
+              <p>또한 길이 $H$의 액션 청크를 추론 지연 $L_{\text{VLM}}$ 뒤에 적용하면, 이미 로봇이 전진한 위상 오차 $\Delta\tau$만큼 궤적이 밀린다(<strong>PACE · LiveVLN</strong>).</p>
+              <div class="eq-block">
+                <div class="eq-math">$$a_{\text{exec}}(t) = \hat{a}_{t_0}\!\left(t - t_0\right), \qquad \text{drift}(t_0 + L_{\text{VLM}}) \approx \int_{t_0}^{t_0 + L_{\text{VLM}}} v(\tau)\, d\tau$$</div>
+                <span class="eq-num">(5.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote warn">
+              <span class="sidenote-label">실전 공학 노트 · Full-Chunk No-Stop</span>
+              <strong>X-Fly (arXiv 2026)</strong>는 드론 VLN에서 액션 청크 전체를 한 번에 실행하는 모방학습(BC)이 전문가 궤적에서 미세하게 벗어나면서 실패의 약 <strong>48%가 목표 정지 실패(No-Stop)</strong>로 이어짐을 보였다.
+            </div>
+            <div class="sidenote">
+              <span class="sidenote-label">진단 중심 평가</span>
+              단일 성공률(SR)은 원인 파악에 무력하다. <strong>Where Did It Go Wrong? (ACL 2026)</strong>은 실패를 Perception · Memory · Planning · Decision 능력 단위로 귀인한다.
+            </div>
+          </aside>
+        </div>
+
+        <div class="paper-grid">
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">ICCV 2025</span>
+                <span class="venue-tag">Embodied Gap 해부</span>
+              </div>
+              <h4><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Rethinking_the_Embodied_Gap_in_Vision-and-Language_Navigation_A_Holistic_Study_ICCV_2025_paper.html" target="_blank" rel="noopener">VLN-PE: Rethinking the Embodied Gap</a></h4>
+              <p class="paper-authors">Liuyi Wang, Tai Wang, Jiangmiao Pang 외</p>
+              <p class="paper-summary">로봇 형태(카메라 높이, 시야각, 동역학)와 조명·센서 노이즈가 VLN 성능을 얼마나 무너뜨리는지 물리·시각 격차로 분해했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 시뮬레이터에서 고정된 카메라 높이(1.25m)로 학습한 모델이 4족·바퀴 로봇에서 무너지는 이유를 정량적으로 보여준다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag amber">RA-L / NeurIPS 2026</span>
+                <span class="venue-tag">실행·청크 병목</span>
+              </div>
+              <h4><a href="https://ieeexplore.ieee.org/abstract/document/11694288/" target="_blank" rel="noopener">LiveVLN</a> &amp; <a href="https://github.com/niejunnan25/PACE" target="_blank" rel="noopener">PACE</a></h4>
+              <p class="paper-authors">Xiangchen Wang 외 (LiveVLN) · Junnan Nie 외 (PACE)</p>
+              <p class="paper-summary">LiveVLN은 실세계 주행의 Stop-and-Go 정체 루프를 줄이고, PACE는 액션 청크 실행 중 위상(phase) 어긋남을 보정한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 추론이 끝나고 다음 청크로 갈아탈 때 생기는 끊김과 진동이 실제 로봇 주행 품질을 좌우한다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">ACL / arXiv 2026</span>
+                <span class="venue-tag">능력별 실패 귀인</span>
+              </div>
+              <h4><a href="https://aclanthology.org/2026.findings-acl.1402/" target="_blank" rel="noopener">Where Did It Go Wrong?</a> &amp; <a href="https://arxiv.org/abs/2610.29203" target="_blank" rel="noopener">NavBind</a></h4>
+              <p class="paper-authors">Jianming Chen 외 (ACL 2026) · Josh Qixuan Sun 외 (NavBind)</p>
+              <p class="paper-summary">단일 성공률 대신 능력별 실패 원인을 귀인하고, 갈림길(Route Forks)에서 지시-행동 바인딩이 깨지는 현상을 진단한다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "성공률 52%"라는 숫자 하나보다 <strong>어느 능력에서 왜 실패했는가</strong>를 분해하는 진단 중심 평가로 넘어가고 있다.</div>
+          </article>
+
+          <article class="paper-card">
+            <div>
+              <div class="paper-card-head">
+                <span class="venue-tag accent">CoRL / IROS 2026</span>
+                <span class="venue-tag">야외 보도 &amp; 동적 보행자</span>
+              </div>
+              <h4><a href="https://vail.cs.ucla.edu/SidewalkBench/" target="_blank" rel="noopener">SidewalkBench</a> &amp; <a href="https://github.com/UWMILab/HA-VLN" target="_blank" rel="noopener">HA-VLN 2.0</a></h4>
+              <p class="paper-authors">Zhizheng Liu, Bolei Zhou 외 (CoRL Spotlight) · Yifei Dong 외 (IROS 2026)</p>
+              <p class="paper-summary">정적 실내를 넘어 도심 보도(SidewalkBench)와 다중 보행자 상호작용 환경(HA-VLN 2.0)으로 VLN 평가를 확장했다.</p>
+            </div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> 빈 집 안을 걷는 것과 사람·자전거가 오가는 도심 보도를 걷는 것은 완전히 다른 문제다.</div>
+          </article>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2610.29203v2/fig1_overview_editable.png" alt="NavBind Route Fork Binding Diagnosis" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 5.1 · NavBind (arXiv 2026)</strong> 동일한 주행 이력(H)과 접두사(P)에 서로 다른 분기 지시(S_A, S_B)를 짝지어 갈림길에서의 지시-행동 바인딩 붕괴를 진단하는 프로토콜.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2610.29203v2" target="_blank" rel="noopener">arXiv 원문 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://vail.cs.ucla.edu/assets/projects/sidewalkbench/platform.jpg" alt="SidewalkBench Urban Sidewalk Environments" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 5.2 · SidewalkBench (CoRL 2026 Spotlight)</strong> Isaac Sim 절차적 생성 도시 블록(100개)과 3DGS 실거리 스캔(11개)으로 실내를 넘어 도심 보도 내비게이션을 평가하는 플랫폼.</span>
+            <a class="fig-src-link" href="https://vail.cs.ucla.edu/SidewalkBench/" target="_blank" rel="noopener">프로젝트 페이지 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube.com/embed/qLU47HAsZmA"
+              title="VLN-PE: Rethinking the Embodied Gap (ICCV 2025)"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 5.1 · VLN-PE: Rethinking the Embodied Gap (ICCV 2025)</strong>
+            휴머노이드·사족·바퀴 로봇의 물리 역학과 시야각 제약을 반영했을 때 기존 VLN 모델이 어떻게 흔들리는지 비교하는 공식 데모.
+          </figcaption>
+        </figure>
+
+        <!-- INTERACTIVE LAB 2: Real-World Failure Triage Matrix -->
+        <div class="widget-box" id="lab-failure-triage">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE MODEL 02 · FAILURE ATTRIBUTION</div>
+              <h3 class="widget-title">실세계 VLN 실패 귀인 매트릭스</h3>
+              <p class="widget-desc">실제 복도·야외에서 가장 자주 발생하는 4가지 실패 장면을 눌러, 원인 능력과 대응 연구를 비교해 볼 수 있다.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="실패 시나리오">
+            <button class="tab-btn active" type="button" data-triage="fork">① 갈림길 오판 (Route Fork)</button>
+            <button class="tab-btn" type="button" data-triage="embodied">② 물리·시각 격차 (Embodied Gap)</button>
+            <button class="tab-btn" type="button" data-triage="change">③ 닫힌 문·바뀐 가구 (4D Change)</button>
+            <button class="tab-btn" type="button" data-triage="stutter">④ 복도 정체·충돌 (Stop-and-Go)</button>
+          </div>
+
+          <div class="triage-panel" id="triage-panel" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-kicker">열린 질문 · OPEN QUESTION</div>
+          <p class="quiz-q">실제 로봇에 VLN을 배포할 때, "거대한 End-to-End VLA 하나"와 "지도/메모리 + System 2 VLM + 빠른 로컬 플래너" 중 어느 쪽이 이길까?</p>
+          <button class="quiz-toggle" type="button" data-quiz-btn>트레이드오프 보기</button>
+          <div class="quiz-answer">
+            환경의 제약에 따라 답이 갈린다. <strong>End-to-End VLA(Uni-NaVid, OmniVLA)</strong>는 파이프라인이 단순하고 데이터 스케일링에 유리하지만,
+            실세계 지연, 갈림길 바인딩 오류(NavBind), 정지 판단 불확실성을 통제하기 어렵다.
+            반면 <strong>모듈형·이중 시스템(DualVLN, FloNa, WayTrace)</strong>은 안전 제약·지도 활용·디버깅에 강하지만,
+            모듈 간 인터페이스(웨이포인트 vs 언어 명령 vs 궤적 청크)에서 정보 병목이 생긴다.
+            최근 흐름은 <em>"의미와 공간의 분리(JanusVLN) + 비동기 Slow-Fast(DualVLN) + 지속 메모리(MOON/ReMEmbR)"</em>로 두 장점을 절충하는 쪽으로 수렴하고 있다.
+          </div>
+        </div>
+
+        <div class="study-panel" data-study="part5"></div>
+      </section>
+
+      <!-- PAPER ARCHIVE -->
+      <section class="section-block" id="paper-archive">
+        <div class="section-kicker">REFERENCES · 28 MILESTONE PAPERS</div>
+        <h2>참고 논문 28편 아카이브</h2>
+        <p class="section-lead">
+          본문에서 다룬 28편의 핵심 논문을 부별·키워드별로 필터링하고 원문 링크로 바로 이동할 수 있다.
+        </p>
+
+        <div class="archive-toolbar">
+          <div class="filter-pills" id="archive-filters">
+            <button class="filter-pill active" type="button" data-filter="all">전체 28</button>
+            <button class="filter-pill" type="button" data-filter="p0">0부 고전</button>
+            <button class="filter-pill" type="button" data-filter="p1">1부 기원</button>
+            <button class="filter-pill" type="button" data-filter="p2">2부 VLA</button>
+            <button class="filter-pill" type="button" data-filter="p3">3부 구조·지도</button>
+            <button class="filter-pill" type="button" data-filter="p4">4부 메모리</button>
+            <button class="filter-pill" type="button" data-filter="p5">5부 현실·실패</button>
+          </div>
+          <input class="search-input" id="archive-search" type="search" placeholder="모델명, 저자, 베뉴 검색..." aria-label="논문 검색" />
+        </div>
+
+        <div class="archive-grid" id="archive-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Fullscreen Figure Lightbox -->
+  <div class="fig-lightbox" id="fig-lightbox" role="dialog" aria-label="피겨 확대 보기">
+    <div class="fig-lightbox-inner">
+      <img id="fig-lightbox-img" src="" alt="" />
+      <div class="fig-lightbox-cap" id="fig-lightbox-cap"></div>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Popover -->
+  <div class="glossary-popover" id="glossary-popover" role="dialog" aria-live="polite" aria-label="용어 해설">
+    <div class="glossary-pop-head">
+      <span class="glossary-pop-term" id="glossary-pop-term">TERM</span>
+      <button class="glossary-pop-close" id="glossary-pop-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="glossary-pop-body" id="glossary-pop-body"></p>
+  </div>
+
+  <button class="top-btn" id="top-btn" type="button" aria-label="맨 위로">↑</button>
+
+  <footer class="site-footer">
+    <p>
+      Embodied Navigation Research Essay · VLN의 계보와 현실의 벽 (2018–2026)
+    </p>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="./motion.js"></script>
+  <script defer src="./study-panels.js"></script>
+</body>
+</html>

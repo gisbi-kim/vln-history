@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lineage of VLN and the Wall of Reality — Embodied Navigation Research Essay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>EMBODIED NAVIGATION · RESEARCH ESSAY</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Main sections">
+        <a href="#evolution-map">Genealogy</a>
+        <a href="#part-0">0 Classics</a>
+        <a href="#part-1">1 Origins</a>
+        <a href="#part-2">2 VLA</a>
+        <a href="#part-3">3 Dual &amp; Maps</a>
+        <a href="#part-4">4 Memory</a>
+        <a href="#part-5">5 Reality</a>
+        <a href="#paper-archive">References</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn toc-mobile-btn" id="toc-mobile-btn" type="button" aria-expanded="false">TOC</button>
+        <a class="icon-btn" id="lang-toggle" href="./index.html" title="한국어로 전환">KO</a>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark/light mode">DARK</button>
+        <button class="icon-btn" id="print-btn" type="button" title="Print">Print</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="eyebrow">RESEARCH ESSAY · NOVEMBER 2026</div>
+        <h1>The Lineage of VLN and the Wall of Reality</h1>
+        <p class="hero-sub">
+          From discrete graph teleportation in <span class="term" data-term="r2r">R2R</span> (2018) to
+          <span class="term" data-term="vla">Navigation VLAs</span>, persistent 4D memory, and the physical bottlenecks that stall policies in real hallways.
+          A technical handbook tracing 28 milestone papers from classical geometric navigation to 2026 embodied agents.
+        </p>
+
+        <div class="meta-pills">
+          <span class="meta-pill">6 Parts · Classical Nav → 2026 VLN</span>
+          <span class="meta-pill">9 Paper Figures + 9 Official Demos + 6 Motion Loops</span>
+          <span class="meta-pill">KaTeX Formulations · Algorithms · 28 References</span>
+          <span class="meta-pill">Click Figures to Zoom</span>
+        </div>
+      </div>
+
+      <aside class="hero-stat-box" aria-label="Article summary">
+        <div class="hero-stat-num">1968–26</div>
+        <div class="hero-stat-label">CLASSICAL TO VLN · 28 PAPERS</div>
+        <div class="hero-stat-sub">
+          Tracing the arc from A* and probabilistic SLAM to foundation VLAs, asynchronous dual-system control, and dynamic 4D worlds.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Quick-Jump Part Cards -->
+    <div class="part-cards">
+      <a class="part-card" href="#part-0">
+        <div>
+          <div class="part-card-num">PART 00 · 1968–2016</div>
+          <div class="part-card-title">What Is Robot Navigation?</div>
+        </div>
+        <div class="part-card-meta">A* · Pure Pursuit · SSH · SLAM</div>
+      </a>
+
+      <a class="part-card" href="#part-1">
+        <div>
+          <div class="part-card-num">PART 01 · 2018–2021</div>
+          <div class="part-card-title">From Nav-Graphs to Continuous Space</div>
+        </div>
+        <div class="part-card-meta">R2R · VLN-CE · RxR · Waypoint</div>
+      </a>
+
+      <a class="part-card" href="#part-2">
+        <div>
+          <div class="part-card-num">PART 02 · 2024–2026</div>
+          <div class="part-card-title">Foundation Models &amp; Navigation VLAs</div>
+        </div>
+        <div class="part-card-meta">VLFM · Mobility VLA · NaVILA · OmniVLA</div>
+      </a>
+
+      <a class="part-card" href="#part-3">
+        <div>
+          <div class="part-card-num">PART 03 · 2025–2026</div>
+          <div class="part-card-title">Slow-Fast, Dual Memory, and Maps</div>
+        </div>
+        <div class="part-card-meta">DualVLN · JanusVLN · FloNa · WayTrace</div>
+      </a>
+
+      <a class="part-card" href="#part-4">
+        <div>
+          <div class="part-card-num">PART 04 · 2023–2026</div>
+          <div class="part-card-title">Persistent Memory &amp; 4D Worlds</div>
+        </div>
+        <div class="part-card-meta">IVLN · ReMEmbR · MOON · EvoNav-Bench</div>
+      </a>
+
+      <a class="part-card" href="#part-5">
+        <div>
+          <div class="part-card-num">PART 05 · 2025–2026</div>
+          <div class="part-card-title">The Wall of Reality &amp; Failure Attribution</div>
+        </div>
+        <div class="part-card-meta">VLN-PE · LiveVLN · NavBind · SidewalkBench</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main 2-Column Reading Layout -->
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Table of contents">
+      <div class="sidebar-title">CONTENTS</div>
+      <ul class="toc-list">
+        <li class="toc-group"><a class="toc-link" href="#evolution-map"><span class="toc-num">MAP</span><span>8-Year VLN Genealogy</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-0"><span class="toc-num">00</span><span>What Is Robot Navigation</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-1"><span class="toc-num">01</span><span>Graphs to Continuous Space</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-2"><span class="toc-num">02</span><span>Foundation Models &amp; VLAs</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-3"><span class="toc-num">03</span><span>Slow-Fast, Memory &amp; Maps</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#lab-dual-system"><span class="toc-num">L1</span><span>Latency &amp; Motion Simulator</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-4"><span class="toc-num">04</span><span>Persistent Memory &amp; 4D</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-5"><span class="toc-num">05</span><span>Embodied Gap &amp; Failures</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#lab-failure-triage"><span class="toc-num">L2</span><span>Failure Triage Matrix</span></a></li>
+      </ul>
+      <hr class="toc-divider" />
+      <ul class="toc-list">
+        <li class="toc-group"><a class="toc-link" href="#paper-archive"><span class="toc-num">REF</span><span>28 Milestone References</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <!-- 00. Evolution Tree -->
+      <section class="section-block" id="evolution-map">
+        <div class="section-kicker">00 · TIMELINE MAP</div>
+        <h2>Eight Years of VLN at a Glance (2018–2026)</h2>
+        <p class="section-lead">
+          The evolution of Vision-and-Language Navigation is not a leaderboard race—it is the steady removal of simplifying assumptions across four interlocking tracks:
+          <strong>① Problem Realism</strong>, <strong>② Foundation Models &amp; VLAs</strong>, <strong>③ Architecture &amp; Map Conditioning</strong>, and <strong>④ Memory &amp; Real-World Execution</strong>.
+          Click any node to inspect its contribution and jump to its paper.
+        </p>
+
+        <div class="widget-box">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE GENEALOGY</div>
+              <h3 class="widget-title">4-Track VLN Evolution Map</h3>
+            </div>
+            <div class="tree-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Problem &amp; Benchmarks</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Foundation &amp; VLA</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--indigo)"></span>Architecture &amp; Maps</span>
+              <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Memory &amp; Execution</span>
+            </div>
+          </div>
+
+          <div class="tree-scroll">
+            <svg id="evolution-svg" viewBox="0 0 940 355" role="img" aria-label="4-track VLN evolution timeline from 2018 to 2026"></svg>
+          </div>
+
+          <div class="tree-inspector" id="tree-inspector" aria-live="polite">
+            <div class="tree-inspector-body">
+              <div class="venue-tag accent" id="insp-venue">CVPR 2018</div>
+              <div class="tree-inspector-title" id="insp-title">R2R · Vision-and-Language Navigation</div>
+              <p class="tree-inspector-desc" id="insp-desc">Click any node above to inspect the paper and jump to its section.</p>
+            </div>
+            <div class="tree-inspector-actions">
+              <a class="icon-btn" id="insp-section" href="#part-1">Section ↓</a>
+              <a class="icon-btn" id="insp-link" href="https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html" target="_blank" rel="noopener">Paper ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 0 -->
+      <section class="section-block" id="part-0">
+        <div class="section-kicker">PART 00 · PROLOGUE · 1968–2016</div>
+        <h2>What Is Robot Navigation? From Coordinates to Semantics</h2>
+        <p class="section-lead">
+          Before deep learning, mobile robotics spent half a century formalizing <strong>navigation</strong> around three coupled estimation and control questions.
+        </p>
+
+        <figure class="motion-stage" data-motion="part0">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 00 · COORDINATE VS LANGUAGE</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <div class="pillar-num">01 · LOCALIZATION</div>
+            <h4 class="pillar-title">Where am I?</h4>
+            <p class="pillar-desc">Fuse wheel odometry, IMU, and LiDAR/camera observations to estimate pose under sensor noise.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">02 · MAPPING</div>
+            <h4 class="pillar-title">What does the world look like?</h4>
+            <p class="pillar-desc">Represent free and occupied space using <span class="term" data-term="occupancy-grid">occupancy grids</span>, 3D point clouds, or topological place graphs.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-num">03 · PLANNING &amp; CONTROL</div>
+            <h4 class="pillar-title">How do I get there safely?</h4>
+            <p class="pillar-desc">Compute collision-free global paths (A*) and track them with feasible velocity commands (Pure Pursuit, MPC).</p>
+          </div>
+        </div>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/DM0dpHLhtX0" title="Google Cartographer 3D SLAM Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 0.1 · Google Cartographer 3D SLAM (0:58)</strong>
+              Real-time 6-DoF backpack localization and 3D X-ray occupancy mapping inside the Deutsches Museum.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/axvemCE_lLE" title="ROS 2 Nav2 Navigation Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 0.2 · ROS 2 Nav2 Autonomous Navigation (0:57)</strong>
+              Indoor mobile robot running the Open Navigation Nav2 stack with live RViz costmaps, global planning, and obstacle avoidance.
+            </figcaption>
+          </figure>
+        </div>
+
+        <blockquote class="thesis-quote">
+          <strong>The Classical Boundary:</strong> From A* (1968) to probabilistic <span class="term" data-term="slam">SLAM</span>, robotics mastered <strong>reaching a known coordinate $(x, y, \theta)$ without collision</strong>.
+          Yet humans do not specify goals as coordinates—they say <em>"go past the glass door into the meeting room on the left."</em> Bridging that gap is where VLN begins.
+        </blockquote>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 0.1</span> Online SLAM Posterior &amp; Log-Odds Occupancy Grid</div>
+              <p>Given pose $x_t \in SE(2)$, map $m$, controls $u_{1:t}$, and observations $z_{1:t}$, online SLAM recursively estimates the joint posterior:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\begin{aligned} p(x_t, m \mid z_{1:t}, u_{1:t}) &\propto p(z_t \mid x_t, m) \\ &\quad \cdot \int p(x_t \mid x_{t-1}, u_t)\, p(x_{t-1}, m \mid z_{1:t-1}, u_{1:t-1})\, dx_{t-1} \end{aligned}$$</div>
+                <span class="eq-num">(0.1)</span>
+              </div>
+              <p>In an occupancy grid $m = \{m_i\}$, cell probabilities are accumulated additively in log-odds form for numerical stability:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$l_t(m_i) = l_{t-1}(m_i) + \log \frac{p(m_i \mid z_t, x_t)}{1 - p(m_i \mid z_t, x_t)} - l_0$$</div>
+                <span class="eq-num">(0.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">Engineering Note · Timescale Hierarchy</span>
+              Classical autonomy separates decision making (s–min), global planning (100ms–s, A*), local trajectory optimization (10–100ms, DWA/MPC), and low-level control (kHz). This exact separation reappears in <strong>DualVLN</strong> in Part 3.
+            </div>
+            <div class="sidenote warn">
+              <span class="sidenote-label">Control Law · Pure Pursuit</span>
+              For a lookahead point at distance $L_d$ and heading angle $\alpha$, steering curvature is closed-form: $\kappa = \frac{2\sin\alpha}{L_d}$.
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 0.1 · Classical Geometric Navigation Loop (Occupancy + A* + Pure Pursuit)</span>
+            <span class="venue-tag">Classical Stack</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">Input:</span> goal coordinate $g = (x_g, y_g)$, sensor stream $z_t$, prior log-odds map $l_0$</div>
+          <div class="alg-line"><span class="alg-kw">while</span> $\|x_t - g\|_2 > \epsilon_{\text{goal}}$ <span class="alg-kw">do</span></div>
+          <div class="alg-block">
+            <div class="alg-line">$\hat{x}_t \leftarrow \text{Localize}(\hat{x}_{t-1}, u_{t-1}, z_t)$ <span class="alg-cmt">// EKF / Particle Filter / LiDAR Odometry</span></div>
+            <div class="alg-line">$l_t \leftarrow \text{UpdateLogOdds}(l_{t-1}, \hat{x}_t, z_t)$ <span class="alg-cmt">// Eq. (0.2)</span></div>
+            <div class="alg-line">$\mathcal{P} \leftarrow \text{AStar}(l_t, \hat{x}_t, g)$ with $f(n) = g(n) + h(n)$ <span class="alg-cmt">// collision-free global path</span></div>
+            <div class="alg-line">$p_{\text{look}} \leftarrow \text{LookaheadPoint}(\mathcal{P}, \hat{x}_t, L_d), \quad \kappa_t \leftarrow \frac{2\sin\alpha}{L_d}$ <span class="alg-cmt">// Pure Pursuit curvature</span></div>
+            <div class="alg-line">Send velocity command $(v_t, \omega_t = v_t \kappa_t)$ to base controller</div>
+          </div>
+          <div class="alg-line"><span class="alg-kw">return</span> <span class="alg-kw">STOP</span></div>
+        </div>
+
+        <div class="study-panel" data-study="part0"></div>
+      </section>
+
+      <!-- PART 1 -->
+      <section class="section-block" id="part-1">
+        <div class="section-kicker">PART 01 · 2018–2021</div>
+        <h2>Origins: From Discrete Nav-Graphs to Continuous Space</h2>
+        <p class="section-lead">
+          <a class="cite-pill" href="https://openaccess.thecvf.com/content_cvpr_2018/html/Anderson_Vision-and-Language_Navigation_Interpreting_CVPR_2018_paper.html" target="_blank" rel="noopener">R2R (CVPR 2018)</a> formalized VLN over panoramic graphs in Matterport3D.
+          Two years later, <a class="cite-pill" href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/6018_ECCV_2020_paper.php" target="_blank" rel="noopener">VLN-CE (ECCV 2020)</a> removed the graph—exposing the brutal gap between graph hops and continuous low-level control, which <a class="cite-pill" href="https://openaccess.thecvf.com/content/ICCV2021/html/Krantz_Waypoint_Models_for_Instruction-Guided_Navigation_in_Continuous_Environments_ICCV_2021_paper.html" target="_blank" rel="noopener">Waypoint Models (ICCV 2021)</a> bridged via hierarchical candidate prediction.
+        </p>
+
+        <figure class="motion-stage" data-motion="part1">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 01 · NAV-GRAPH VS CONTINUOUS</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 1.1</span> VLN Policy Formulation &amp; SPL Metric</div>
+              <p>Conditioned on instruction $I = (w_1, \dots, w_L)$ and egocentric history $o_{1:t}$, the policy predicts actions in either discrete graph space or continuous low-level space:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\begin{aligned} a_t &\sim \pi_\theta(a_t \mid I, o_{1:t}, a_{1:t-1}) \\ a_t &\in \begin{cases} \mathcal{N}(v_t) \cup \{\text{STOP}\} & (\text{R2R Discrete}) \\ \{\text{FWD } 0.25\text{m}, \text{L } 15^\circ, \text{R } 15^\circ, \text{STOP}\} & (\text{VLN-CE Continuous}) \end{cases} \end{aligned}$$</div>
+                <span class="eq-num">(1.1)</span>
+              </div>
+              <p>Success weighted by Path Length (SPL) penalizes inefficient wandering relative to shortest path $\ell_i$:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$\text{SPL} = \frac{1}{N} \sum_{i=1}^{N} S_i \frac{\ell_i}{\max(p_i, \ell_i)}$$</div>
+                <span class="eq-num">(1.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">Engineering Note · Horizon Explosion</span>
+              A 5–6 hop R2R episode expands to 55–100+ low-level steps in VLN-CE, amplifying compounding heading errors and doorframe collisions.
+            </div>
+            <div class="sidenote warn">
+              <span class="sidenote-label">Metric Caveat · SPL vs nDTW</span>
+              SPL only checks goal-radius arrival and path length. Measuring faithful route adherence requires nDTW (emphasized in <strong>RxR</strong>).
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 1.1 · Waypoint-Based VLN-CE Inference (Krantz et al., ICCV 2021)</span>
+            <span class="venue-tag indigo">Hierarchical VLN</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">Input:</span> instruction $I$, panoramic RGB-D $o_t$, waypoint predictor $f_{\text{wp}}$, high-level policy $\pi_{\text{nav}}$</div>
+          <div class="alg-line"><span class="alg-kw">for</span> $k = 1, \dots, K_{\max}$ <span class="alg-kw">do</span></div>
+          <div class="alg-block">
+            <div class="alg-line">$\mathcal{C}_k = \{(\Delta r_j, \Delta \theta_j)\}_{j=1}^{M} \leftarrow f_{\text{wp}}(o_t)$ <span class="alg-cmt">// predict $M$ collision-free waypoints</span></div>
+            <div class="alg-line">$j^* \leftarrow \arg\max_{j \in \{0,\dots,M\}} \pi_{\text{nav}}(j \mid I, \mathcal{H}_{k-1}, \mathcal{C}_k)$ <span class="alg-cmt">// $j=0$ denotes STOP</span></div>
+            <div class="alg-line"><span class="alg-kw">if</span> $j^* = 0$ <span class="alg-kw">then break</span></div>
+            <div class="alg-line">Execute low-level controller to reach $\mathcal{C}_k[j^*]$</div>
+          </div>
+          <div class="alg-line"><span class="alg-kw">return</span> terminal pose</div>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2004.02857v2/figures/vlnoft-setting.png" alt="VLN-CE Continuous Environment Setting" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 1.1 · VLN-CE (ECCV 2020)</strong> Navigating continuous 3D environments from egocentric RGB-D without a pre-built navigation graph.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2004.02857v2" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/nzDmAA_EcB0" title="VLN-CE Continuous Environments Examples" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 1.1 · VLN-CE Qualitative Examples (ECCV 2020)</strong>
+            Egocentric RGB-D view and top-down trajectory following natural language instructions in continuous 3D space.
+          </figcaption>
+        </figure>
+
+        <div class="study-panel" data-study="part1"></div>
+      </section>
+
+      <!-- PART 2 -->
+      <section class="section-block" id="part-2">
+        <div class="section-kicker">PART 02 · 2024–2026</div>
+        <h2>Foundation Models &amp; Navigation VLAs</h2>
+        <p class="section-lead">
+          Web-scale VLMs reshaped navigation along two axes: zero-shot semantic frontier maps (<a class="cite-pill" href="https://doi.org/10.1109/ICRA57147.2024.10610712" target="_blank" rel="noopener">VLFM</a>, <a class="cite-pill" href="https://proceedings.mlr.press/v270/xu25b.html" target="_blank" rel="noopener">Mobility VLA</a>) and unified multi-embodiment Navigation VLAs (<a class="cite-pill" href="https://www.roboticsproceedings.org/rss21/p013.html" target="_blank" rel="noopener">Uni-NaVid</a>, <a class="cite-pill" href="https://roboticsproceedings.org/rss21/p018.html" target="_blank" rel="noopener">NaVILA</a>, <a class="cite-pill" href="https://pku-epic.github.io/NavFoM-Web/" target="_blank" rel="noopener">NavFoM</a>, <a class="cite-pill" href="https://prism.robotics.princeton.edu/publications/omnivla-omni-modal-vision-language-action-model-robot-navigation" target="_blank" rel="noopener">OmniVLA</a>).
+        </p>
+
+        <figure class="motion-stage" data-motion="part2">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 02 · OMNI-MODAL NAVIGATION VLA</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 2.1</span> Zero-Shot Frontier Scoring (VLFM) &amp; Omni-Modal VLA</div>
+              <p><strong>VLFM</strong> projects VLM image-text cosine similarity onto 2D occupancy frontiers $f_k \in \mathcal{F}_t$:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$V(f_k) = \frac{\phi_{\text{img}}(o_t)^\top \phi_{\text{txt}}(g)}{\|\phi_{\text{img}}(o_t)\|\,\|\phi_{\text{txt}}(g)\|}, \qquad f^* = \arg\max_{f_k \in \mathcal{F}_t} V(f_k)$$</div>
+                <span class="eq-num">(2.1)</span>
+              </div>
+              <p><strong>OmniVLA · NavFoM</strong> condition continuous action chunks on arbitrary goal modalities $g_m$:</p>
+              <div class="eq-block">
+                <div class="eq-math">$$a_{t:t+H-1} \sim p_\theta\!\left(a_{t:t+H-1} \mid o_{t-k:t},\, g_m\right), \qquad g_m \subseteq \{I,\, o_g,\, \mathbf{p}_g\}$$</div>
+                <span class="eq-num">(2.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">Engineering Note · Mid-Level Interface</span>
+              <strong>NaVILA</strong> succeeds on real quadrupeds by emitting mid-level language actions (<code>"forward 75cm, turn left 30°"</code>) and delegating gait balance to an RL locomotion policy.
+            </div>
+          </aside>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2312.03275v1/figures/overview_v1.jpg" alt="VLFM Architecture Overview" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 2.1 · VLFM (ICRA 2024)</strong> Building occupancy frontier maps and VLM semantic value maps from RGB-D + odometry for zero-shot navigation.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2312.03275v1" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://pku-epic.github.io/NavFoM-Web/static/images/pipeline.jpg" alt="NavFoM Pipeline" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 2.2 · NavFoM (ICLR 2026)</strong> Time-Viewpoint Indicator (TVI) tokens unifying multi-view observations, QA, and cross-embodiment trajectory prediction.</span>
+            <a class="fig-src-link" href="https://pku-epic.github.io/NavFoM-Web/" target="_blank" rel="noopener">Project Page ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/-Tof__Q8_5s" title="Mobility VLA — Google DeepMind" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 2.1 · Mobility VLA (Google DeepMind)</strong>
+              Long-context VLM over tour video combined with a topological graph for real-world multimodal instruction following.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/QsF5x3m_p7U" title="NaVILA — Legged Robot VLA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 2.2 · NaVILA (RSS 2025 · Legged VLA)</strong>
+              Quadruped robot executing language instructions indoors and outdoors via hierarchical VLA + RL locomotion.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="study-panel" data-study="part2"></div>
+      </section>
+
+      <!-- PART 3 -->
+      <section class="section-block" id="part-3">
+        <div class="section-kicker">PART 03 · 2025–2026</div>
+        <h2>Architectural Divergence: Slow-Fast, Dual Memory &amp; Maps</h2>
+        <p class="section-lead">
+          Deploying VLMs on physical robots exposed three architectural tensions: slow 1–2Hz VLM latency vs. 20Hz motion (<a class="cite-pill" href="https://hub.hku.hk/handle/10722/375417" target="_blank" rel="noopener">DualVLN</a>), semantic-spatial entanglement (<a class="cite-pill" href="https://arxiv.org/abs/2509.22548" target="_blank" rel="noopener">JanusVLN</a>), and conditioning on floor plans or urban maps (<a class="cite-pill" href="https://ojs.aaai.org/index.php/AAAI/article/view/33601" target="_blank" rel="noopener">FloNa</a>, <a class="cite-pill" href="https://arxiv.org/abs/2611.05129" target="_blank" rel="noopener">WayTrace</a>).
+        </p>
+
+        <figure class="motion-stage" data-motion="part3">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 03 · GROUND SLOW, MOVE FAST</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 3.1</span> Asynchronous Slow-Fast Control &amp; Dual Implicit Memory</div>
+              <div class="eq-block">
+                <div class="eq-math">$$z_k = \text{VLM}_{\text{S2}}(I, o_{1:t_k}) \;\; (f_2 \approx 1\text{–}2\text{Hz}), \qquad u_t = \pi_{\text{S1}}\!\left(o_t,\, z_{\lfloor t \rfloor}\right) \;\; (f_1 \gg f_2)$$</div>
+                <span class="eq-num">(3.1)</span>
+              </div>
+              <div class="eq-block">
+                <div class="eq-math">$$M_t^{\text{sem}} = \mathcal{U}_{\text{sem}}(M_{t-1}^{\text{sem}}, o_t^{\text{rgb}}), \qquad M_t^{\text{spa}} = \mathcal{U}_{\text{spa}}(M_{t-1}^{\text{spa}}, o_t^{\text{3D}}, \Delta T_t)$$</div>
+                <span class="eq-num">(3.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote warn">
+              <span class="sidenote-label">Engineering Note · Queue Starvation</span>
+              Even in an asynchronous dual system, whenever $L_{\text{VLM}} > H_{\text{chunk}}$, System 1 drains its action queue and degrades back into Stop-and-Go.
+            </div>
+          </aside>
+        </div>
+
+        <div class="alg-box">
+          <div class="alg-header">
+            <span>Algorithm 3.1 · Asynchronous Slow-Fast DualVLN Control Loop</span>
+            <span class="venue-tag indigo">Dual-System Async</span>
+          </div>
+          <div class="alg-io"><span class="alg-kw">Shared Buffer:</span> latent System 2 goal $z_{\text{goal}}$, timestamp $\tau_{\text{stamp}}$</div>
+          <div class="alg-line"><span class="alg-kw">Thread 1 (System 2 · Slow, 1–2 Hz):</span> snapshot $(o_t, \hat{x}_t)$ → $(z_{\text{goal}}, p_{\text{stop}}) \leftarrow \text{VLM}_{\text{S2}}(I, M_t, o_t)$ → atomic buffer update</div>
+          <div class="alg-line"><span class="alg-kw">Thread 2 (System 1 · Fast, 20 Hz):</span> compensate elapsed lag $\Delta\tau = t - \tau_{\text{stamp}}$ → $u_t \leftarrow \pi_{\text{S1}}(o_t, z_{\text{goal}}, \Delta\tau)$ → actuate base</div>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2509.22548v1/fig2_v5.png" alt="JanusVLN Dual Implicit Memory Architecture" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> Decoupling semantic and spatial-geometric representations into dual sliding-window implicit memories.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2509.22548v1" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2611.05129v1/fig_overview.png" alt="WayTrace Hierarchy" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 3.2 · WayTrace (arXiv 2026)</strong> Map-to-Language-to-Trace hierarchy translating web routes and GNSS cues into onboard visual traces and RL motion.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2611.05129v1" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="video-grid">
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/aAlG7gZHhe0" title="DualVLN Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 3.1 · DualVLN (ICLR 2026 · Ground Slow, Move Fast)</strong>
+              Asynchronous dual-system foundation model avoiding dynamic obstacles smoothly without inference freezes.
+            </figcaption>
+          </figure>
+
+          <figure class="video-card" style="margin:0;">
+            <div class="video-embed">
+              <iframe src="https://www.youtube.com/embed/FrujvU8m5mU" title="WayTrace ETH Zürich RSL" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figcaption class="video-cap">
+              <strong>Demo 3.2 · WayTrace (ETH Zürich RSL)</strong>
+              Long-horizon urban legged navigation driven by map-to-language-to-trace hierarchy.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- INTERACTIVE LAB 1 -->
+        <div class="widget-box" id="lab-dual-system">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE MODEL 01 · LATENCY VS MOTION</div>
+              <h3 class="widget-title">Slow-Fast VLN Latency &amp; Motion Simulator</h3>
+              <p class="widget-desc">
+                Adjust VLM latency (<code>L_VLM</code>), robot speed (<code>v</code>), and <span class="term" data-term="action-chunk">action chunk</span> horizon to compare synchronous Stop-and-Go against asynchronous Dual-System control.
+              </p>
+            </div>
+            <div class="mode-toggle" role="tablist" aria-label="Architecture mode">
+              <button class="mode-btn active" type="button" data-sim-mode="sync">Stop-and-Go (Sync)</button>
+              <button class="mode-btn" type="button" data-sim-mode="async">Dual-System (Async)</button>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="slider-group">
+              <div class="slider-label"><span>VLM Latency (L_VLM)</span><span class="slider-val" id="val-latency">1.2 s</span></div>
+              <input type="range" id="sl-latency" min="0.2" max="3.0" step="0.1" value="1.2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Robot Speed (v)</span><span class="slider-val" id="val-speed">0.7 m/s</span></div>
+              <input type="range" id="sl-speed" min="0.2" max="1.5" step="0.1" value="0.7" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Action Chunk (H_chunk)</span><span class="slider-val" id="val-chunk">1.5 s</span></div>
+              <input type="range" id="sl-chunk" min="0.5" max="4.0" step="0.1" value="1.5" />
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Effective Speed</div><div class="kpi-value" id="kpi-eff-speed">0.39 m/s</div></div>
+            <div class="kpi-card"><div class="kpi-label">Idle Ratio</div><div class="kpi-value warn" id="kpi-idle">44%</div></div>
+            <div class="kpi-card"><div class="kpi-label">Stale-Obs Drift</div><div class="kpi-value" id="kpi-drift">0.00 m</div></div>
+          </div>
+
+          <div class="timeline-viz">
+            <div class="timeline-row"><div class="timeline-row-label">System 2 (VLM)</div><div class="timeline-track" id="track-vlm"></div></div>
+            <div class="timeline-row"><div class="timeline-row-label">System 1 (Base)</div><div class="timeline-track" id="track-base"></div></div>
+          </div>
+
+          <div class="sim-diagnosis" id="sim-diagnosis"></div>
+        </div>
+
+        <div class="study-panel" data-study="part3"></div>
+      </section>
+
+      <!-- PART 4 -->
+      <section class="section-block" id="part-4">
+        <div class="section-kicker">PART 04 · 2023–2026</div>
+        <h2>Persistent Memory &amp; Dynamic 4D Worlds</h2>
+        <p class="section-lead">
+          Moving beyond single-episode amnesia (<a class="cite-pill" href="https://openaccess.thecvf.com/content/CVPR2023/html/Krantz_Iterative_Vision-and-Language_Navigation_CVPR_2023_paper.html" target="_blank" rel="noopener">IVLN</a>, <a class="cite-pill" href="https://arxiv.org/abs/2409.13682" target="_blank" rel="noopener">ReMEmbR</a>) requires knowing when to forget stale observations (<a class="cite-pill" href="https://arxiv.org/abs/2610.33546" target="_blank" rel="noopener">MOON</a>) and updating <span class="term" data-term="4d-belief">4D beliefs</span> as doors and furniture change (<a class="cite-pill" href="https://arxiv.org/abs/2609.08292" target="_blank" rel="noopener">EvoNav-Bench</a>).
+        </p>
+
+        <figure class="motion-stage" data-motion="part4">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 04 · PERSISTENT MEMORY &amp; 4D WORLD</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 4.1</span> Selective Forgetting (MOON) &amp; 4D Belief Updating</div>
+              <div class="eq-block">
+                <div class="eq-math">$$b_t(m_t) \propto p(o_t \mid x_t, m_t) \int p(m_t \mid m_{t-1})\, b_{t-1}(m_{t-1})\, dm_{t-1}$$</div>
+                <span class="eq-num">(4.1)</span>
+              </div>
+              <div class="eq-block">
+                <div class="eq-math">$$h_t^{\text{mem}} = (1 - \gamma_t)\odot h_{t-1}^{\text{mem}} + \gamma_t \odot \psi(o_t, x_t)$$</div>
+                <span class="eq-num">(4.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote">
+              <span class="sidenote-label">Engineering Note · Memory Pollution</span>
+              Static 3D benchmarks assume $p(m_t \mid m_{t-1}) = \delta(m_t - m_{t-1})$. In real offices, unbounded memory causes stale observations to override fresh perception.
+            </div>
+          </aside>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2409.13682v1/figures/fig2.png" alt="ReMEmbR Architecture" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 4.1 · ReMEmbR (ICRA 2025)</strong> Memory-building stage indexing VILA video captions with pose/time vectors, paired with LLM spatio-temporal retrieval.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2409.13682v1" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2609.08292v2/evolve-pipeline-v2.png" alt="EvoNav-Bench Pipeline" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 4.2 · EvoNav-Bench (arXiv 2026)</strong> Evolving indoor scenes and multi-stage lifelong navigation task generation.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2609.08292v2" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/JlYVBAQC0tQ" title="ReMEmbR — NVIDIA Developer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 4.1 · ReMEmbR (NVIDIA · ICRA 2025)</strong>
+            Nova Carter robot building long-horizon spatio-temporal memory and answering natural-language navigation queries via RAG.
+          </figcaption>
+        </figure>
+
+        <div class="study-panel" data-study="part4"></div>
+      </section>
+
+      <!-- PART 5 -->
+      <section class="section-block" id="part-5">
+        <div class="section-kicker">PART 05 · 2025–2026</div>
+        <h2>The Wall of Reality: Embodied Gap &amp; Failure Attribution</h2>
+        <p class="section-lead">
+          Recent benchmarks dissect <em>why</em> simulator SOTA breaks in real buildings and urban sidewalks: physical &amp; visual <span class="term" data-term="embodied-gap">Embodied Gap</span> (<a class="cite-pill" href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Rethinking_the_Embodied_Gap_in_Vision-and-Language_Navigation_A_Holistic_Study_ICCV_2025_paper.html" target="_blank" rel="noopener">VLN-PE</a>), Stop-and-Go &amp; chunk phase lag (<a class="cite-pill" href="https://ieeexplore.ieee.org/abstract/document/11694288/" target="_blank" rel="noopener">LiveVLN</a>, <a class="cite-pill" href="https://github.com/niejunnan25/PACE" target="_blank" rel="noopener">PACE</a>), route-fork misbinding (<a class="cite-pill" href="https://arxiv.org/abs/2610.29203" target="_blank" rel="noopener">NavBind</a>), and dynamic sidewalks (<a class="cite-pill" href="https://vail.cs.ucla.edu/SidewalkBench/" target="_blank" rel="noopener">SidewalkBench</a>).
+        </p>
+
+        <figure class="motion-stage" data-motion="part5">
+          <div class="motion-topbar">
+            <span class="motion-badge"><span class="motion-live-dot"></span>MOTION BRIEF · 05 · WHY SIM SOTA FAILS IN REAL HALLWAYS</span>
+            <button class="motion-ctrl-btn" type="button" data-motion-toggle>Pause</button>
+          </div>
+          <div class="motion-canvas-wrap"><canvas class="motion-canvas"></canvas></div>
+          <figcaption class="motion-caption-bar">
+            <p class="motion-caption-text"></p>
+            <div class="motion-step-dots"><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+
+        <div class="tufte-row">
+          <div class="tufte-main">
+            <div class="env-box env-definition">
+              <div class="env-title"><span class="env-tag">DEFINITION 5.1</span> Embodied Gap Decomposition &amp; Chunk Phase Drift</div>
+              <div class="eq-block">
+                <div class="eq-math">$$P_{\text{real}}(o_t \mid s_t) \neq P_{\text{sim}}(o_t \mid s_t), \qquad T_{\text{real}}(s_{t+1} \mid s_t, a_t) \neq T_{\text{sim}}(s_{t+1} \mid s_t, a_t)$$</div>
+                <span class="eq-num">(5.1)</span>
+              </div>
+              <div class="eq-block">
+                <div class="eq-math">$$a_{\text{exec}}(t) = \hat{a}_{t_0}\!\left(t - t_0\right), \qquad \text{drift}(t_0 + L_{\text{VLM}}) \approx \int_{t_0}^{t_0 + L_{\text{VLM}}} v(\tau)\, d\tau$$</div>
+                <span class="eq-num">(5.2)</span>
+              </div>
+            </div>
+          </div>
+          <aside class="tufte-margin">
+            <div class="sidenote warn">
+              <span class="sidenote-label">Engineering Note · Full-Chunk No-Stop</span>
+              <strong>X-Fly (arXiv 2026)</strong> shows that in full-chunk aerial BC, trajectory drift causes nearly <strong>48% of failures</strong> to be missed-stop ("No-Stop") failures.
+            </div>
+          </aside>
+        </div>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://arxiv.org/html/2610.29203v2/fig1_overview_editable.png" alt="NavBind Route Fork Diagnosis" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 5.1 · NavBind (arXiv 2026)</strong> Pairing identical history (H) and prefix (P) with contrasting branch instructions (S_A, S_B) to diagnose route-fork binding failures.</span>
+            <a class="fig-src-link" href="https://arxiv.org/html/2610.29203v2" target="_blank" rel="noopener">arXiv ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-plate">
+            <img src="https://vail.cs.ucla.edu/assets/projects/sidewalkbench/platform.jpg" alt="SidewalkBench Environments" loading="lazy" />
+          </div>
+          <figcaption>
+            <span><strong>Figure 5.2 · SidewalkBench (CoRL 2026 Spotlight)</strong> Procedural urban blocks in Isaac Sim paired with 3DGS real-street scans for outdoor sidewalk navigation.</span>
+            <a class="fig-src-link" href="https://vail.cs.ucla.edu/SidewalkBench/" target="_blank" rel="noopener">Project Page ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="video-card video-single">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/qLU47HAsZmA" title="VLN-PE ICCV 2025 Demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <figcaption class="video-cap">
+            <strong>Demo 5.1 · VLN-PE: Rethinking the Embodied Gap (ICCV 2025)</strong>
+            Evaluating humanoid, quadruped, and wheeled VLN agents under physics-realistic locomotion and camera constraints.
+          </figcaption>
+        </figure>
+
+        <!-- INTERACTIVE LAB 2 -->
+        <div class="widget-box" id="lab-failure-triage">
+          <div class="widget-header">
+            <div>
+              <div class="widget-eyebrow">INTERACTIVE MODEL 02 · FAILURE ATTRIBUTION</div>
+              <h3 class="widget-title">Real-World VLN Failure Triage Matrix</h3>
+              <p class="widget-desc">Select a real-world failure mode to inspect why simulator training breaks, which capability fails, and which papers target it.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Failure scenarios">
+            <button class="tab-btn active" type="button" data-triage="fork">① Route Fork Misbinding</button>
+            <button class="tab-btn" type="button" data-triage="embodied">② Embodied Gap</button>
+            <button class="tab-btn" type="button" data-triage="change">③ 4D World Shift</button>
+            <button class="tab-btn" type="button" data-triage="stutter">④ Stop-and-Go Lag</button>
+          </div>
+
+          <div class="triage-panel" id="triage-panel" aria-live="polite"></div>
+        </div>
+
+        <div class="study-panel" data-study="part5"></div>
+      </section>
+
+      <!-- PAPER ARCHIVE -->
+      <section class="section-block" id="paper-archive">
+        <div class="section-kicker">REFERENCES · 28 MILESTONE PAPERS</div>
+        <h2>28 Milestone References</h2>
+        <p class="section-lead">Filter all 28 classical and VLN milestone papers by section or keyword.</p>
+
+        <div class="archive-toolbar">
+          <div class="filter-pills" id="archive-filters">
+            <button class="filter-pill active" type="button" data-filter="all">All 28</button>
+            <button class="filter-pill" type="button" data-filter="p0">Part 0</button>
+            <button class="filter-pill" type="button" data-filter="p1">Part 1</button>
+            <button class="filter-pill" type="button" data-filter="p2">Part 2</button>
+            <button class="filter-pill" type="button" data-filter="p3">Part 3</button>
+            <button class="filter-pill" type="button" data-filter="p4">Part 4</button>
+            <button class="filter-pill" type="button" data-filter="p5">Part 5</button>
+          </div>
+          <input class="search-input" id="archive-search" type="search" placeholder="Search model, author, venue..." aria-label="Search papers" />
+        </div>
+
+        <div class="archive-grid" id="archive-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Fullscreen Figure Lightbox -->
+  <div class="fig-lightbox" id="fig-lightbox" role="dialog" aria-label="Zoomed figure">
+    <div class="fig-lightbox-inner">
+      <img id="fig-lightbox-img" src="" alt="" />
+      <div class="fig-lightbox-cap" id="fig-lightbox-cap"></div>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Popover -->
+  <div class="glossary-popover" id="glossary-popover" role="dialog" aria-live="polite" aria-label="Glossary">
+    <div class="glossary-pop-head">
+      <span class="glossary-pop-term" id="glossary-pop-term">TERM</span>
+      <button class="glossary-pop-close" id="glossary-pop-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p class="glossary-pop-body" id="glossary-pop-body"></p>
+  </div>
+
+  <button class="top-btn" id="top-btn" type="button" aria-label="Back to top">↑</button>
+
+  <footer class="site-footer">
+    <p>Embodied Navigation Research Essay · The Lineage of VLN and the Wall of Reality (1968–2026)</p>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="./motion.js"></script>
+  <script defer src="./study-panels.js"></script>
+</body>
+</html>
