@@ -2,8 +2,8 @@
 
 Interactive bilingual (**KO / EN**) research essay & engineering handbook tracing Vision-and-Language Navigation from classical geometric navigation (A*, Occupancy Grids, Pure Pursuit, SLAM) to Navigation VLAs, asynchronous dual-system control, persistent 4D memory, and real-world failure attribution.
 
-- **Korean**: `https://gisbi-kim.github.io/vln-history/`
-- **English**: `https://gisbi-kim.github.io/vln-history/en.html`
+- [**Korean**](https://gisbi-kim.github.io/vln-history/)
+- [**English**](https://gisbi-kim.github.io/vln-history/en.html)
 
 ## Highlights
 - **6 Parts (1968–2026)** covering 28 milestone papers with Tufte-style engineering sidenotes, KaTeX definitions, and `algorithm2e`-style pseudocode.
