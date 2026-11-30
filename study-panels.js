@@ -176,9 +176,9 @@ print("Best frontier:", best_idx, "| scores:", np.round(scores, 3))`
           role: '추론 지연 $L_{\\text{VLM}}$이 청크 길이 $H_{\\text{chunk}}$를 넘지 않아야 System 1이 멈추지 않는다.'
         },
         {
-          name: 'JanusVLN 이중 암묵 메모리',
-          expr: '$$M_t = \\left(M_t^{\\text{sem}}(o_t^{\\text{rgb}}),\\; M_t^{\\text{spa}}(o_t^{\\text{3D}}, \\Delta T_t)\\right)$$',
-          role: '시각 의미와 3D 상대 기하를 별도 메모리 경로로 유지해 VLM의 공간 추론 손실을 방지한다.'
+          name: 'JanusVLN 이중 암묵 KV 메모리 (RGB-only)',
+          expr: '$$M_t = \\left(\\text{KV}_{\\text{init}\\cup\\text{win}}(\\mathcal{E}_{\\text{Qwen2.5-VL}}),\\; \\text{KV}_{\\text{init}\\cup\\text{win}}(\\mathcal{E}_{\\text{VGGT}})\\right)$$',
+          role: '깊이 센서 없이 단안 RGB만으로 시각 의미(Qwen2.5-VL)와 3D 기하(VGGT)를 분리하고, 초기+슬라이딩 윈도우 KV 캐시로 증분 갱신한다.'
         }
       ],
       troubles: [
@@ -195,8 +195,8 @@ print("Best frontier:", best_idx, "| scores:", np.round(scores, 3))`
       ],
       quizzes: [
         {
-          q: 'JanusVLN은 왜 의미(Semantics)와 공간성(Spatiality)을 하나의 Transformer 히든 상태에 합치지 않고 분리하는가?',
-          a: '사전학습 VLM의 비전 인코더(CLIP/SigLIP 계열)는 "무엇인가(의미)"에 불변성을 갖도록 학습되어 거리·각도 같은 3D 기하 정보가 압축 과정에서 소실된다. 공간 메모리를 분리하면 기하 정밀도를 유지한 채 VLM의 언어 추론과 결합할 수 있다.'
+          q: 'JanusVLN은 왜 의미(Qwen2.5-VL)와 공간성(VGGT)을 분리하며, 왜 Raw 프레임 대신 KV 캐시에 Initial + Sliding Window를 적용하는가?',
+          a: '① 2D VLM 비전 인코더는 시점 불변성(의미 인식)에 최적화되어 3D 거리·각도 정보를 잃기 쉬우므로, 피드포워드 3D 기하 파운데이션 모델인 VGGT를 병렬 연결해 깊이 센서 없이 RGB만으로 공간 감각을 복원한다. ② 매 스텝 과거 프레임을 다시 인코딩하면 연산이 폭증하므로 내부 KV 상태를 재사용하되, 출발 문맥(Initial Window)과 직전 국소 기하(Sliding Window)만 남겨 메모리 크기를 고정한다.'
         }
       ],
       codeTitle: 'async_chunk_queue.py (Python · 17 lines)',

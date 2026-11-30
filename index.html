@@ -136,6 +136,7 @@
         <li class="toc-group"><a class="toc-link" href="#part-2"><span class="toc-num">02</span><span>파운데이션 모델과 VLA</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-2-actions"><span class="toc-num">2A</span><span>VLA→VLN Action 서베이</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-3"><span class="toc-num">03</span><span>Slow-Fast·메모리·지도 입력</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-3-janus"><span class="toc-num">3A</span><span>집중 해부: JanusVLN</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#lab-dual-system"><span class="toc-num">L1</span><span>지연·주행 시뮬레이터</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-4"><span class="toc-num">04</span><span>지속 메모리와 4D 세계</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-5"><span class="toc-num">05</span><span>현실의 벽과 실패 분석</span></a></li>
@@ -1150,9 +1151,9 @@
                 <div class="eq-math">$$z_k = \text{VLM}_{\text{S2}}(I, o_{1:t_k}) \;\; (f_2), \qquad u_t = \pi_{\text{S1}}\!\left(o_t,\, z_{\lfloor t \rfloor}\right) \;\; (f_1 \gg f_2)$$</div>
                 <span class="eq-num">(3.1)</span>
               </div>
-              <p><strong>JanusVLN</strong>은 단일 시퀀스 메모리에 의미와 기하를 섞는 대신, 두 개의 암묵 메모리 $(M_t^{\text{sem}}, M_t^{\text{spa}})$를 별도 경로로 갱신해 3D 공간 추론 손실을 막는다.</p>
+              <p><strong>JanusVLN</strong>은 깊이 센서나 명시적 3D 지도 없이 <strong>단안 RGB 스트림만</strong>을 두 파운데이션 인코더(의미: <code>Qwen2.5-VL</code>, 기하: <code>VGGT</code>)로 분기하고, 초기 창(initial window)과 최근 슬라이딩 창(sliding window)의 KV 캐시를 두 갈래 암묵 메모리 $(M_t^{\text{sem}}, M_t^{\text{spa}})$로 유지한다.</p>
               <div class="eq-block">
-                <div class="eq-math">$$M_t^{\text{sem}} = \mathcal{U}_{\text{sem}}(M_{t-1}^{\text{sem}}, o_t^{\text{rgb}}), \qquad M_t^{\text{spa}} = \mathcal{U}_{\text{spa}}(M_{t-1}^{\text{spa}}, o_t^{\text{3D}}, \Delta T_t)$$</div>
+                <div class="eq-math">$$M_t^{\text{sem}} = \text{KV}_{\text{init}\,\cup\,\text{win}}\!\left(\mathcal{E}_{\text{Qwen2.5-VL}}(o_{1:t}^{\text{rgb}})\right), \qquad M_t^{\text{spa}} = \text{KV}_{\text{init}\,\cup\,\text{win}}\!\left(\mathcal{E}_{\text{VGGT}}(o_{1:t}^{\text{rgb}})\right)$$</div>
                 <span class="eq-num">(3.2)</span>
               </div>
             </div>
@@ -1215,9 +1216,9 @@
               </div>
               <h4><a href="https://arxiv.org/abs/2509.22548" target="_blank" rel="noopener">JanusVLN: Decoupling Semantics &amp; Spatiality</a></h4>
               <p class="paper-authors">Shuang Zeng, Shichao Xie, Xing Wei 외</p>
-              <p class="paper-summary">시각 의미 메모리와 3D 공간 기하 메모리를 이중 암묵 메모리로 분리해, VLM의 고질적 약점인 공간 추론 손실을 줄였다.</p>
+              <p class="paper-summary">깊이 센서 없이 단안 RGB만으로 <code>Qwen2.5-VL</code>(시각 의미)과 <code>VGGT</code>(3D 기하)를 결합하고, Initial+Sliding Window KV 캐시로 이중 암묵 신경 메모리를 구축했다.</p>
             </div>
-            <div class="paper-point"><strong>WHY IT MATTERS</strong> VLM이 "소파가 보인다(의미)"는 잘 맞히면서도 "소파 뒤 1.5m 왼쪽 문(기하)"에 약한 이유와 해법을 짚는다.</div>
+            <div class="paper-point"><strong>WHY IT MATTERS</strong> "RGB-only의 단순함"과 "3D 기하 파운데이션 모델의 공간 정밀도"를 최초로 깔끔하게 양립시킨 아키텍처 전환점이다.</div>
           </article>
 
           <article class="paper-card">
@@ -1247,12 +1248,60 @@
           </article>
         </div>
 
+        <!-- SUBSECTION 3A: Deep Dive into JanusVLN -->
+        <div id="part-3-janus">
+          <h3>3A. 집중 해부: JanusVLN — 왜 VGGT와 이중 암묵 KV 메모리가 중요한가</h3>
+
+          <div class="essay-prose">
+            <p>
+              2025–2026년 VLN 논문들 가운데 아키텍처 관점에서 가장 곱씹어 볼 가치가 큰 연구 중 하나가 <strong>JanusVLN(ICLR 2026)</strong>이다.
+              이름에 붙은 로마 신화의 두 얼굴의 신 <em>야누스(Janus)</em>는 인간의 뇌가 시각 정보를 처리하는 두 경로—<strong>"무엇이 보이는가(Semantics, 좌뇌/복측 경로)"</strong>와 <strong>"어디에 어떻게 놓여 있는가(Spatiality, 우뇌/배측 경로)"</strong>—를 상징한다.
+              JanusVLN이 주목받는 이유는 단순히 벤치마크 점수가 높아서가 아니라, 기존 VLN이 빠져 있던 <strong>두 개의 양자택일 딜레마를 동시에 깨뜨렸기 때문</strong>이다.
+            </p>
+
+            <h4 class="narrative-sub">첫 번째 돌파구: 깊이 센서 없이 단안 RGB만으로 3D 기하를 복원하다 (Qwen2.5-VL + VGGT)</h4>
+            <p>
+              JanusVLN 이전의 VLN은 두 진영으로 갈려 있었다.
+              한쪽은 RGB-D 깊이 카메라와 SLAM 오도메트리로 3D 포인트 클라우드나 점유 지도를 직접 쌓는 <strong>명시적 3D 진영</strong>이었다. 공간 감각은 좋지만 깊이 센서 노이즈·유리 반사·캘리브레이션 오차에 취약하고, 일반 단안 카메라 로봇에는 그대로 쓰기 어려웠다.
+              다른 한쪽은 <code>NaVid</code>·<code>Uni-NaVid</code>처럼 깊이 센서를 과감히 버린 <strong>RGB-only 비디오 VLM 진영</strong>이었다. 배포는 단순해졌지만 치명적인 약점이 드러났다.
+              CLIP이나 Qwen-VL의 2D 비전 인코더는 원래 "앞에서 보든 옆에서 보든 의자임을 맞히는" <em>시점 불변성</em>을 학습했기 때문에, 복도 폭이나 코너까지의 거리 같은 3D 기하 단서를 인코딩 단계에서 스스로 지워 버린다.
+            </p>
+            <p>
+              JanusVLN의 핵심 아이디어는 놀라울 만큼 명쾌하다. <strong>똑같은 단안 RGB 비디오 스트림을 성격이 정반대인 두 개의 파운데이션 인코더에 나란히 통과시키는 것</strong>이다.
+              의미 경로에는 멀티모달 LLM의 <strong>Qwen2.5-VL 비전 인코더</strong>를 두어 물체·표지판·방의 의미를 읽고,
+              공간 경로에는 피드포워드 3D 기하 파운데이션 모델인 <strong>VGGT(Visual Geometry Grounded Transformer, CVPR 2025)</strong>를 붙여 카메라 움직임과 3D 구조·깊이 사전지식(spatial prior)을 RGB 영상만으로 직접 추출한다.
+              즉, 별도의 깊이 센서나 명시적 포인트 클라우드 파이프라인 없이도 <em>"3D 기하 파운데이션 모델의 눈"</em>을 VLM에 이식한 셈이다.
+            </p>
+
+            <h4 class="narrative-sub">두 번째 돌파구: 과거 프레임을 다시 인코딩하지 않는 '이중 암묵 신경 메모리(KV Cache)'</h4>
+            <p>
+              두 개의 인코더를 돌리면 곧바로 연산량과 메모리 폭발 문제가 따라온다.
+              기존 비디오 VLN들은 새 프레임이 들어올 때마다 과거 프레임 수십 장을 처음부터 다시 인코딩하거나(계산 중복), 3D 복셀 맵·텍스트 지도를 끝없이 쌓아(명시적 메모리 팽창) 주행이 길어질수록 추론이 느려졌다.
+              JanusVLN은 과거 관측을 픽셀이나 지도로 보관하는 대신, 두 인코더와 트랜스포머 내부에서 이미 계산된 <strong>Key-Value(KV) 상태 자체를 '암묵적 신경 메모리(Implicit Neural Memory)'로 재사용</strong>한다.
+            </p>
+            <p>
+              여기에 장기 주행에서도 메모리 크기가 무한정 커지지 않도록 영리한 <strong>Initial Window + Recent Sliding Window</strong> 전략을 얹었다.
+              출발 직후의 <em>초기 창(Initial Window)</em> KV 토큰은 전체 경로의 거시적 문맥과 주의 앵커(attention sink) 역할을 맡아 계속 보존하고,
+              현재 시점 직전의 <em>최근 슬라이딩 창(Sliding Window)</em> KV 토큰은 방금 지나온 코너와 눈앞의 정밀한 3D 국소 구조를 유지한다.
+              새 프레임이 들어오면 이전 KV 캐시는 그대로 둔 채 새 프레임 분량만 <strong>증분 갱신(incremental update)</strong>하므로, 매 스텝 전체 비디오를 다시 돌리던 방식 대비 불필요한 중복 연산을 극적으로 줄였다.
+            </p>
+
+            <h4 class="narrative-sub">공부할 때 함께 짚어야 할 실전 트레이드오프</h4>
+            <p>
+              흥미로운 점은 JanusVLN의 행동 출력 자체는 화려한 32-웨이포인트 확산 모델이 아니라 가장 단순한 <strong>단일 스텝 이산 액션(1 action)</strong>이라는 사실이다.
+              그런데도 단안 RGB만으로 문틀과 코너에서 높은 공간 일관성을 보여준다는 점은, VLN 성능의 핵심 병목이 단순히 "액션 헤드가 얼마나 복잡한가"가 아니라 <strong>"VLM이 3D 공간 기하를 잃지 않고 기억할 수 있는가"</strong>에 있음을 증명한다.
+              물론 공짜는 아니다. <code>Qwen2.5-VL</code>과 <code>VGGT</code>라는 두 개의 묵직한 파운데이션 모델과 48프레임 규모의 이중 KV 캐시를 동시에 올려야 하므로, 2~8프레임 단기 윈도우 모델들에 비해 <strong>기본 VRAM 점유량과 프레임당 추론 비용이 크다</strong>.
+              앞으로 VLN 아키텍처가 <em>"JanusVLN급의 RGB-only 3D 기하 표상"</em>과 <em>"DualVLN급의 경량 비동기 고속 제어"</em>를 어떻게 하나로 결합할지가 차세대 핵심 관전 포인트다.
+            </p>
+          </div>
+        </div>
+
         <figure class="paper-fig">
           <div class="paper-fig-plate">
             <img src="https://arxiv.org/html/2509.22548v1/fig2_v5.png" alt="JanusVLN Dual Implicit Memory Architecture" loading="lazy" />
           </div>
           <figcaption>
-            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> RGB 스트림에서 시각-의미 특징과 공간-기하 특징을 이중 인코더로 분리해 각각 슬라이딩 윈도우 암묵 메모리에 캐싱하는 아키텍처.</span>
+            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> 단안 RGB 스트림을 Qwen2.5-VL(시각-의미)과 VGGT(3D 공간-기하) 이중 인코더로 분기하고, Initial+Sliding Window KV 캐시로 암묵 메모리를 유지하는 아키텍처.</span>
             <a class="fig-src-link" href="https://arxiv.org/html/2509.22548v1" target="_blank" rel="noopener">arXiv 원문 ↗</a>
           </figcaption>
         </figure>

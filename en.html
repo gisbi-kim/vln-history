@@ -135,6 +135,7 @@
         <li class="toc-group"><a class="toc-link" href="#part-2"><span class="toc-num">02</span><span>Foundation Models &amp; VLAs</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-2-actions"><span class="toc-num">2A</span><span>VLA→VLN Action Survey</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-3"><span class="toc-num">03</span><span>Slow-Fast, Memory &amp; Maps</span></a></li>
+        <li class="toc-group"><a class="toc-link" href="#part-3-janus"><span class="toc-num">3A</span><span>Deep Dive: JanusVLN</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#lab-dual-system"><span class="toc-num">L1</span><span>Latency &amp; Motion Simulator</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-4"><span class="toc-num">04</span><span>Persistent Memory &amp; 4D</span></a></li>
         <li class="toc-group"><a class="toc-link" href="#part-5"><span class="toc-num">05</span><span>Embodied Gap &amp; Failures</span></a></li>
@@ -741,7 +742,7 @@
                 <span class="eq-num">(3.1)</span>
               </div>
               <div class="eq-block">
-                <div class="eq-math">$$M_t^{\text{sem}} = \mathcal{U}_{\text{sem}}(M_{t-1}^{\text{sem}}, o_t^{\text{rgb}}), \qquad M_t^{\text{spa}} = \mathcal{U}_{\text{spa}}(M_{t-1}^{\text{spa}}, o_t^{\text{3D}}, \Delta T_t)$$</div>
+                <div class="eq-math">$$M_t^{\text{sem}} = \text{KV}_{\text{init}\,\cup\,\text{win}}\!\left(\mathcal{E}_{\text{Qwen2.5-VL}}(o_{1:t}^{\text{rgb}})\right), \qquad M_t^{\text{spa}} = \text{KV}_{\text{init}\,\cup\,\text{win}}\!\left(\mathcal{E}_{\text{VGGT}}(o_{1:t}^{\text{rgb}})\right)$$</div>
                 <span class="eq-num">(3.2)</span>
               </div>
             </div>
@@ -764,12 +765,31 @@
           <div class="alg-line"><span class="alg-kw">Thread 2 (System 1 · Fast, 20 Hz):</span> compensate elapsed lag $\Delta\tau = t - \tau_{\text{stamp}}$ → $u_t \leftarrow \pi_{\text{S1}}(o_t, z_{\text{goal}}, \Delta\tau)$ → actuate base</div>
         </div>
 
+        <!-- SUBSECTION 3A: Deep Dive into JanusVLN -->
+        <div id="part-3-janus">
+          <h3>3A. Deep Dive: JanusVLN — Why VGGT + Dual Implicit KV Memory Matters</h3>
+          <div class="essay-prose">
+            <p>
+              Named after the two-faced Roman god of transitions—and inspired by the human brain’s split between ventral ("what") and dorsal ("where") vision—<strong>JanusVLN (ICLR 2026)</strong> resolves two classic VLN bottlenecks simultaneously using <strong>RGB-only</strong> video streams.
+            </p>
+            <p>
+              <strong>1. RGB-Only 3D Geometry via Qwen2.5-VL + VGGT:</strong> Prior VLN split awkwardly between explicit 3D pipelines (relying on noisy RGB-D depth sensors and SLAM point clouds) and pure 2D video-VLMs (whose CLIP/Qwen vision encoders optimize for viewpoint invariance and silently discard metric 3D structure).
+              JanusVLN feeds the exact same monocular RGB frames into two complementary foundation encoders: <strong>Qwen2.5-VL</strong>’s visual encoder extracts semantic tokens ("what objects and signs exist"), while <strong>VGGT (CVPR 2025)</strong>—a feed-forward 3D visual geometry foundation model—extracts 3D structural and spatial priors directly from RGB video without depth cameras or explicit maps.
+            </p>
+            <p>
+              <strong>2. Dual Implicit Neural Memory via Initial + Sliding-Window KV Caching:</strong> Rather than storing bulky raw frames or voxel maps and re-encoding history at every step, JanusVLN caches the internal <strong>Key-Value (KV) states</strong> of both semantic and spatial streams.
+              Retaining an <em>initial window</em> (global journey anchor) alongside a fixed <em>recent sliding window</em> (fine-grained local 3D geometry) keeps memory bounded and enables incremental per-frame updates—eliminating redundant history recomputation.
+              Even with a simple 1-step discrete action output, this dual implicit memory delivers strong geometric grounding at corners and doorways; the main practical trade-off is the heavier VRAM and compute footprint of running two foundation encoders with a 48-frame KV cache on edge hardware.
+            </p>
+          </div>
+        </div>
+
         <figure class="paper-fig">
           <div class="paper-fig-plate">
             <img src="https://arxiv.org/html/2509.22548v1/fig2_v5.png" alt="JanusVLN Dual Implicit Memory Architecture" loading="lazy" />
           </div>
           <figcaption>
-            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> Decoupling semantic and spatial-geometric representations into dual sliding-window implicit memories.</span>
+            <span><strong>Figure 3.1 · JanusVLN (ICLR 2026)</strong> Feeding RGB-only video through Qwen2.5-VL (semantics) and VGGT (3D spatial geometry) into dual Initial+Sliding-Window implicit KV memories.</span>
             <a class="fig-src-link" href="https://arxiv.org/html/2509.22548v1" target="_blank" rel="noopener">arXiv ↗</a>
           </figcaption>
         </figure>
