@@ -461,16 +461,16 @@
     },
     {
       id: 'navitrace-social',
-      short: 'NaviTrace / Social-Nav',
-      title: 'NaviTrace (ICRA 2026) & VLM-Social-Nav (RA-L 2025)',
+      short: 'NaviTrace / DEHP',
+      title: 'NaviTrace (ICRA 2026) & DEHP: Dynamic Execution Horizon Prediction (2026)',
       year: 2026,
-      venue: 'ICRA 2026 · RA-L 2025',
-      authors: 'T. Windecker 외 (NaviTrace) · Daeun Song, Xuesu Xiao, Dinesh Manocha 외 (VLM-Social-Nav)',
+      venue: 'ICRA / arXiv 2026',
+      authors: 'T. Windecker 외 (NaviTrace) · Y. Zhao 외 (DEHP)',
       part: 'p5',
       partLabel: '5부 현실·실패',
       track: 3,
-      why: '이미지 공간 궤적 그라운딩 평가(NaviTrace)와 보행자·차량 문맥적 양보·대기(VLM-Social-Nav)로 정적 지시 추종을 넘어선 실세계 요구 조건을 제시.',
-      url: 'https://doi.org/10.1109/LRA.2024.3511409'
+      why: '이미지 공간 궤적 그라운딩 평가(NaviTrace)와 청크 기반 정책의 동적 실행 지평선 예측(DEHP)으로 실세계 공간·실행 진단을 고도화.',
+      url: 'https://arxiv.org/abs/2606.11408'
     }
   ];
 
@@ -776,13 +776,6 @@
       simVsReal: '시뮬레이터는 추론 중 시간이 멈추지만(step-locked), 실제 물리 세계에서는 관성과 보행자, 네트워크 지연이 실시간으로 흐른다.',
       capability: 'Asynchronous Dual-System Control & Phase-Aware Chunk Execution',
       papers: 'LiveVLN (RA-L 2026) · DualVLN (ICLR 2026) · PACE (NeurIPS 2026) · SidewalkBench (CoRL 2026)'
-    },
-    waiting: {
-      title: '⑤ 임시 대기 vs 목표 종료 혼동 (Non-Terminal WAIT ≠ Goal STOP)',
-      symptom: '횡단보도·닫힌 엘리베이터·지나가는 보행자 앞에서 멈추려다 STOP으로 에피소드가 조기 종료되거나, 반대로 기다리지 않고 그대로 돌진한다.',
-      simVsReal: '정적 실내 벤치마크(R2R/VLN-CE)에는 양보·대기 상황이 없어 이산 액션 공간에 WAIT 토큰이 없고, 완료 플래그가 분리된 모델조차 동적 대기 문맥을 학습하지 못한다.',
-      capability: 'Decoupled Waiting Action Space & Context-Aware Yielding',
-      papers: 'OmniNav (ICLR 2026) · VLM-Social-Nav (RA-L 2025) · HA-VLN 2.0 (IROS 2026) · SidewalkBench (CoRL 2026)'
     }
   };
 
@@ -814,13 +807,6 @@
       simVsReal: 'Step-locked simulators pause physics during inference, whereas real inertia, pedestrians, and network latency never stop.',
       capability: 'Asynchronous Dual-System Control & Phase-Aware Chunk Execution',
       papers: 'LiveVLN (RA-L 2026) · DualVLN (ICLR 2026) · PACE (NeurIPS 2026) · SidewalkBench (CoRL 2026)'
-    },
-    waiting: {
-      title: '⑤ Temporary Waiting vs. Goal Termination (WAIT ≠ STOP)',
-      symptom: 'At crosswalks, closed elevator doors, or crossing pedestrians, policies either prematurely terminate via STOP or drive straight into moving hazards.',
-      simVsReal: 'Static indoor benchmarks omit dynamic yielding, leaving discrete VLN action spaces without a WAIT token and continuous policies untrained for context-aware pauses.',
-      capability: 'Decoupled Waiting Action Space & Context-Aware Yielding',
-      papers: 'OmniNav (ICLR 2026) · VLM-Social-Nav (RA-L 2025) · HA-VLN 2.0 (IROS 2026) · SidewalkBench (CoRL 2026)'
     }
   };
 
@@ -960,10 +946,6 @@
     'receding-horizon': {
       title: 'Receding Horizon Control (RHC · 실행 지평선)',
       body: '미래 행동을 여러 단계 예측하고 그중 앞부분을 실행한 뒤 새 관측을 바탕으로 다시 계획하는 제어 방식이다.'
-    },
-    'non-terminal-wait': {
-      title: 'Non-Terminal Waiting (비종료 대기 · WAIT ≠ STOP)',
-      body: '목적지 도착으로 에피소드를 끝내는 STOP과 달리, 보행자·차량·엘리베이터 문 앞에서 잠시 정지했다가 상황이 풀리면 주행을 재개하는 문맥적 대기 능력이다.'
     }
   };
 

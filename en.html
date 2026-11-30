@@ -119,7 +119,7 @@
           <div class="part-card-num">PART 05 · 2025–2026</div>
           <div class="part-card-title">The Wall of Reality: Embodied Gap &amp; Failures</div>
         </div>
-        <div class="part-card-meta">VLN-PE · LiveVLN · PACE · WAIT≠STOP</div>
+        <div class="part-card-meta">VLN-PE · LiveVLN · PACE · NavBind</div>
       </a>
     </div>
   </section>
@@ -499,7 +499,7 @@
                   \end{aligned}$$</div>
                   <span class="eq-num">(2.3)</span>
                 </div>
-                <p>In <strong>OmniNav</strong>, the binary completion flag $c^{(i)} \in \{0, 1\}$ explicitly decouples zero-displacement waypoints from episode termination, enabling structural support for <span class="term" data-term="non-terminal-wait">non-terminal waiting</span>.</p>
+                <p>In <strong>OmniNav</strong>, the binary completion flag $c^{(i)} \in \{0, 1\}$ explicitly predicts goal arrival alongside continuous waypoint coordinates.</p>
               </div>
             </div>
             <aside class="tufte-margin">
@@ -567,7 +567,6 @@
                 <th>Action Type</th>
                 <th>Native Action Output</th>
                 <th>Execution Interface</th>
-                <th>Non-Terminal <code>WAIT</code></th>
               </tr>
             </thead>
             <tbody>
@@ -577,7 +576,6 @@
                 <td>Discrete (1-step)</td>
                 <td>1 primitive action (<code>FWD</code>/<code>L</code>/<code>R</code>/<code>STOP</code>)</td>
                 <td>Fixed-velocity step</td>
-                <td>Unsupported (<code>STOP</code> only)</td>
               </tr>
               <tr>
                 <td><strong>Mobility VLA</strong> (CoRL'24)</td>
@@ -585,7 +583,6 @@
                 <td>Topological Goal</td>
                 <td>Goal node ID on tour graph</td>
                 <td>Graph planner + local policy</td>
-                <td>Planner-dependent</td>
               </tr>
               <tr>
                 <td><strong>Uni-NaVid</strong> (RSS'25)</td>
@@ -593,7 +590,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>Primitive discrete sequence</td>
                 <td>Sequential step execution</td>
-                <td>Unsupported</td>
               </tr>
               <tr>
                 <td><strong>NaVILA</strong> (RSS'25)</td>
@@ -601,7 +597,6 @@
                 <td>Discrete (Mid-level)</td>
                 <td>1 language command (e.g., <code>75cm fwd</code>, <code>30° turn</code>)</td>
                 <td>RL locomotion / base controller</td>
-                <td>Unsupported</td>
               </tr>
               <tr>
                 <td><strong>JanusVLN</strong> (ICLR'26)</td>
@@ -609,7 +604,6 @@
                 <td>Discrete (1-step)</td>
                 <td>1 primitive discrete action</td>
                 <td>Step execution</td>
-                <td>Unsupported</td>
               </tr>
               <tr>
                 <td><strong>ActiveVLN</strong> (ICRA'26)</td>
@@ -617,7 +611,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>$\le 3$ discrete actions</td>
                 <td>Sequential step execution</td>
-                <td>Unsupported</td>
               </tr>
               <tr>
                 <td><strong>GA-VLN</strong> (CVPR'26)</td>
@@ -625,7 +618,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>4 discrete actions</td>
                 <td>Sequential step execution</td>
-                <td>Unsupported</td>
               </tr>
               <tr>
                 <td><strong>OmniVLA</strong> (ICRA'26)</td>
@@ -633,7 +625,6 @@
                 <td>Continuous (Chunk)</td>
                 <td>8 relative 2D waypoints</td>
                 <td>Continuous tracker (Pure Pursuit)</td>
-                <td>Implicit (stationary waypoints)</td>
               </tr>
               <tr>
                 <td><strong>OmniNav</strong> (ICLR'26)</td>
@@ -641,7 +632,6 @@
                 <td>Continuous + Flag</td>
                 <td>5 waypoints $(x, y, \sin\theta, \cos\theta, c)$</td>
                 <td>Tracker + completion flag $c$</td>
-                <td><strong>Structurally decoupled</strong></td>
               </tr>
               <tr>
                 <td><strong>NavFoM</strong> (ICLR'26)</td>
@@ -649,7 +639,6 @@
                 <td>Continuous / Unified</td>
                 <td>Cross-embodiment trajectory</td>
                 <td>Platform-specific controller</td>
-                <td>Platform-dependent</td>
               </tr>
               <tr>
                 <td><strong>DualVLN</strong> (ICLR'26)</td>
@@ -657,7 +646,6 @@
                 <td>Hybrid (Slow-Fast)</td>
                 <td><em>Slow:</em> pixel goal or $\le 4$ discrete actions<br /><em>Fast:</em> 32 continuous waypoints (DiT)</td>
                 <td>Async System 1 tracker</td>
-                <td>Implicit (S1 stationary / S2 <code>STOP</code>)</td>
               </tr>
             </tbody>
           </table>
@@ -970,7 +958,6 @@
             <button class="tab-btn" type="button" data-triage="embodied">② Embodied Gap</button>
             <button class="tab-btn" type="button" data-triage="change">③ 4D World Shift</button>
             <button class="tab-btn" type="button" data-triage="stutter">④ Stop-and-Go Lag</button>
-            <button class="tab-btn" type="button" data-triage="waiting">⑤ Temporary Wait vs. Goal Stop</button>
           </div>
 
           <div class="triage-panel" id="triage-panel" aria-live="polite"></div>

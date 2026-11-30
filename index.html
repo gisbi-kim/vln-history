@@ -119,7 +119,7 @@
           <div class="part-card-num">PART 05 · 2025–2026</div>
           <div class="part-card-title">현실의 벽: 시뮬레이션 격차와 실패 분석</div>
         </div>
-        <div class="part-card-meta">VLN-PE · LiveVLN · PACE · WAIT≠STOP</div>
+        <div class="part-card-meta">VLN-PE · LiveVLN · PACE · NavBind</div>
       </a>
     </div>
   </section>
@@ -719,7 +719,7 @@
                   \end{aligned}$$</div>
                   <span class="eq-num">(2.3)</span>
                 </div>
-                <p>여기서 <strong>OmniNav</strong>의 이진 완료 플래그 $c^{(i)} \in \{0, 1\}$은 웨이포인트 변위와 목표 종료 신호를 분리해 구조적으로 <span class="term" data-term="non-terminal-wait">비종료 대기(Non-Terminal Wait)</span>를 표현할 여지를 남긴다.</p>
+                <p>여기서 <strong>OmniNav</strong>의 이진 완료 플래그 $c^{(i)} \in \{0, 1\}$은 연속 웨이포인트 좌표와 별도로 목표 도달 여부를 명시적으로 예측하는 출력 헤드다.</p>
               </div>
             </div>
             <aside class="tufte-margin">
@@ -896,7 +896,6 @@
                 <th>액션 유형</th>
                 <th>고유 액션 출력 (Native Output)</th>
                 <th>하위 실행 인터페이스</th>
-                <th>비종료 대기 (<code>WAIT</code>) 구조</th>
               </tr>
             </thead>
             <tbody>
@@ -906,7 +905,6 @@
                 <td>Zero-Shot Frontier</td>
                 <td>최고 가치 프론티어 웨이포인트</td>
                 <td>로컬 경로 플래너</td>
-                <td>로컬 플래너 의존</td>
               </tr>
               <tr>
                 <td><strong>NaVid</strong> (RSS'24)</td>
@@ -914,7 +912,6 @@
                 <td>Discrete (1-step)</td>
                 <td>원시 이산 액션 1개 (<code>FWD</code>/<code>L</code>/<code>R</code>/<code>STOP</code>)</td>
                 <td>고정 속도·각도 스텝 실행</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>Mobility VLA</strong> (CoRL'24)</td>
@@ -922,7 +919,6 @@
                 <td>Topological Goal</td>
                 <td>위상 그래프 목표 노드 ID</td>
                 <td>그래프 플래너 + 로컬 정책</td>
-                <td>로컬 정책 의존</td>
               </tr>
               <tr>
                 <td><strong>Uni-NaVid</strong> (RSS'25)</td>
@@ -930,7 +926,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>원시 이산 액션 시퀀스</td>
                 <td>이산 스텝 순차 실행</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>NaVILA</strong> (RSS'25)</td>
@@ -938,7 +933,6 @@
                 <td>Discrete (Mid-level)</td>
                 <td>중간 언어 명령 1개 (예: <code>75cm 전진</code>, <code>30° 회전</code>)</td>
                 <td>RL 보행 / 베이스 제어기</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>JanusVLN</strong> (ICLR'26)</td>
@@ -946,7 +940,6 @@
                 <td>Discrete (1-step)</td>
                 <td>원시 이산 액션 1개</td>
                 <td>이산 스텝 실행</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>ActiveVLN</strong> (ICRA'26)</td>
@@ -954,7 +947,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>최대 3개 이산 액션 ($\le 3$ actions)</td>
                 <td>이산 스텝 순차 실행</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>GA-VLN</strong> (CVPR'26)</td>
@@ -962,7 +954,6 @@
                 <td>Discrete (Chunk)</td>
                 <td>4개 이산 액션 청크</td>
                 <td>이산 스텝 순차 실행</td>
-                <td>미지원 (<code>STOP</code> 단일)</td>
               </tr>
               <tr>
                 <td><strong>OmniVLA</strong> (ICRA'26)</td>
@@ -970,7 +961,6 @@
                 <td>Continuous (Chunk)</td>
                 <td>8개 상대 2D 웨이포인트</td>
                 <td>연속 트래커 (Pure Pursuit 등)</td>
-                <td>암묵적 (정지 웨이포인트)</td>
               </tr>
               <tr>
                 <td><strong>OmniNav</strong> (ICLR'26)</td>
@@ -978,7 +968,6 @@
                 <td>Continuous + Flag</td>
                 <td>5개 웨이포인트 $(x, y, \sin\theta, \cos\theta, c)$</td>
                 <td>연속 트래커 + 완료 플래그 $c$</td>
-                <td><strong>구조적 분리</strong> ($0$-변위 + $c=0$)</td>
               </tr>
               <tr>
                 <td><strong>NavFoM</strong> (ICLR'26)</td>
@@ -986,7 +975,6 @@
                 <td>Continuous / Unified</td>
                 <td>기종 공통 연속 궤적·웨이포인트</td>
                 <td>바퀴·4족·드론 기종별 제어기</td>
-                <td>기종·태스크별 상이</td>
               </tr>
               <tr>
                 <td><strong>DualVLN</strong> (ICLR'26)</td>
@@ -994,7 +982,6 @@
                 <td>Hybrid (Slow-Fast)</td>
                 <td><em>Slow:</em> 픽셀 목표 또는 $\le 4$ 이산 액션<br /><em>Fast:</em> 32개 연속 웨이포인트 (DiT)</td>
                 <td>비동기 System 1 연속 트래커</td>
-                <td>암묵적 (S1 정지 궤적 / S2 <code>STOP</code>)</td>
               </tr>
             </tbody>
           </table>
@@ -1577,7 +1564,6 @@
             <button class="tab-btn" type="button" data-triage="embodied">② 물리·시각 격차 (Embodied Gap)</button>
             <button class="tab-btn" type="button" data-triage="change">③ 닫힌 문·바뀐 가구 (4D Change)</button>
             <button class="tab-btn" type="button" data-triage="stutter">④ 복도 정체·충돌 (Stop-and-Go)</button>
-            <button class="tab-btn" type="button" data-triage="waiting">⑤ 임시 대기 vs 목표 종료 (WAIT≠STOP)</button>
           </div>
 
           <div class="triage-panel" id="triage-panel" aria-live="polite"></div>

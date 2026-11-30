@@ -124,9 +124,9 @@ print(f"SR: {sum(e['success'] for e in sample)/len(sample):.2f} | SPL: {compute_
           role: '조작 VLA의 Action Chunking을 내비게이션으로 이식해 임의 목표 모달리티를 단일 백본으로 통합한다.'
         },
         {
-          name: '완료 플래그 분리 웨이포인트 (OmniNav)',
+          name: '완료 플래그 포함 웨이포인트 (OmniNav)',
           expr: '$$\\mathbf{w}_t^{(i)} = \\left(x^{(i)},\\, y^{(i)},\\, \\sin\\theta^{(i)},\\, \\cos\\theta^{(i)},\\, c^{(i)}\\right)$$',
-          role: '연속 궤적 좌표와 이진 목표 완료 플래그 $c^{(i)}\\in\\{0,1\\}$을 분리해 비종료 대기 표현의 구조적 토대를 연다.'
+          role: '연속 궤적 좌표·헤딩과 함께 이진 목표 도달 플래그 $c^{(i)}\\in\\{0,1\\}$을 명시적으로 출력한다.'
         }
       ],
       troubles: [
@@ -260,7 +260,7 @@ for step in range(1, 4):
     },
 
     part5: {
-      title: 'Part 05 · 완전 정복 (Embodied Gap · Diagnostics · Waiting)',
+      title: 'Part 05 · 완전 정복 (Embodied Gap & Diagnostics)',
       formulas: [
         {
           name: 'Embodied Gap 이중 분포 이동',
@@ -271,11 +271,6 @@ for step in range(1, 4):
           name: '액션 청크 위상 드리프트',
           expr: '$$\\text{drift}(L_{\\text{VLM}}) \\approx \\int_{t_0}^{t_0+L_{\\text{VLM}}} v(\\tau)\\,d\\tau$$',
           role: '추론 지연 동안 로봇이 이동한 거리만큼 다음 청크의 시작 위상이 어긋난다(PACE · LiveVLN).'
-        },
-        {
-          name: '비종료 대기(WAIT) vs 목표 종료(STOP) 분리',
-          expr: '$$\\text{WAIT}: (\\|\\Delta\\mathbf{p}\\|<\\epsilon_p,\\; c_{\\text{done}}=0) \\;\\neq\\; \\text{STOP}: (c_{\\text{done}}=1)$$',
-          role: '물리적 정지와 에피소드 종료를 분리해야 보행자·차량·엘리베이터 앞 대기 후 주행을 재개할 수 있다.'
         }
       ],
       troubles: [
@@ -288,11 +283,6 @@ for step in range(1, 4):
           sym: '⚠ 복도 갈림길에서 "두 번째 왼쪽" 지시를 첫 번째 문으로 오판',
           cause: '시야각과 지연 프레임 때문에 언어 구절과 분기점 간 Instruction-Action Binding이 어긋남(NavBind).',
           fix: '분기점 전후의 의미 진행도(Progress-Think)를 명시적으로 추적하고 갈림길 진입 전 감속한다.'
-        },
-        {
-          sym: '⚠ 복도에서 보행자나 닫힌 엘리베이터를 만나자마자 에피소드가 실패로 종료됨',
-          cause: '이산 VLN 액션 공간에 WAIT 토큰이 없어 정지 의도가 STOP(목표 완료)과 결합되어 조기 종료를 유발함.',
-          fix: 'OmniNav처럼 완료 플래그 $c$를 액션 궤적과 분리하고, VLM-Social-Nav·HA-VLN 2.0 계열의 문맥적 대기 데이터를 함께 학습한다.'
         }
       ],
       quizzes: [
