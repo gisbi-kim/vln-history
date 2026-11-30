@@ -153,7 +153,46 @@
       url: 'https://openaccess.thecvf.com/content/ICCV2021/html/Krantz_Waypoint_Models_for_Instruction-Guided_Navigation_in_Continuous_Environments_ICCV_2021_paper.html'
     },
 
-    // Part 2: Foundation Models & Navigation VLA (2024-2026)
+    // Part 2: Manipulation VLA Catalysts & Navigation VLA (2023-2026)
+    {
+      id: 'rt1-rt2',
+      short: 'RT-1 / RT-2',
+      title: 'RT-1 (RSS 2023) & RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control',
+      year: 2023,
+      venue: 'RSS / CoRL 2023',
+      authors: 'Anthony Brohan, Brianna Zitkovich, Karol Hausman, Sergey Levine 외',
+      part: 'p2',
+      partLabel: '2부 VLA',
+      track: 1,
+      why: '7-DoF 연속 행동을 256-bin 텍스트 토큰으로 이산화해 VLM 자기회귀로 제어하는 VLA 원형을 열며 VLN 파인튜닝 물결을 촉진.',
+      url: 'https://proceedings.mlr.press/v229/zitkovich23a.html'
+    },
+    {
+      id: 'diffusion-act',
+      short: 'Diffusion Policy / ACT',
+      title: 'Diffusion Policy (RSS 2023) & ACT: Action Chunking with Transformers',
+      year: 2023,
+      venue: 'RSS 2023',
+      authors: 'Cheng Chi, Shuran Song 외 · Tony Z. Zhao, Chelsea Finn 외',
+      part: 'p2',
+      partLabel: '2부 VLA',
+      track: 1,
+      why: '미래 행동 청킹(Action Chunking), Receding Horizon Control(RHC), 연속 다봉 분포 생성을 정립해 현대 VLN 웨이포인트 청크의 토대가 됨.',
+      url: 'https://diffusion-policy.cs.columbia.edu/'
+    },
+    {
+      id: 'openvla-pi0',
+      short: 'OpenVLA / π₀ / π₀.₅',
+      title: 'OpenVLA (CoRL 2024) · π₀ (RSS 2025) · π₀.₅ (CoRL 2025)',
+      year: 2025,
+      venue: 'CoRL 2024 · RSS / CoRL 2025',
+      authors: 'Moo Jin Kim 외 · Kevin Black, Sergey Levine 외 (Physical Intelligence)',
+      part: 'p2',
+      partLabel: '2부 VLA',
+      track: 1,
+      why: '오픈소스 7B VLA(OpenVLA), Flow Matching 연속 Action Expert(π₀), 계층적 오픈월드 VLA(π₀.₅)로 OmniVLA·DualVLN 등 Navigation VLA 구조를 직접 촉진.',
+      url: 'https://www.roboticsproceedings.org/rss21/p010.html'
+    },
     {
       id: 'vlfm',
       short: 'VLFM',
@@ -166,6 +205,19 @@
       track: 1,
       why: '2D 점유 지도의 프론티어에 VLM 시맨틱 점수를 얹은 Zero-Shot 탐색의 기준점.',
       url: 'https://doi.org/10.1109/ICRA57147.2024.10610712'
+    },
+    {
+      id: 'navid',
+      short: 'NaVid',
+      title: 'NaVid: Video-based VLM Plans the Next Step for Vision-and-Language Navigation',
+      year: 2024,
+      venue: 'RSS 2024',
+      authors: 'Jiazhao Zhang, Kunyu Wang, Rongtao Xu, He Wang 외',
+      part: 'p2',
+      partLabel: '2부 VLA',
+      track: 1,
+      why: '지도·오도메트리·깊이 없이 단안 RGB 비디오 스트림만으로 이산 내비게이션 액션을 직접 생성한 비디오 VLM 내비게이션의 기점.',
+      url: 'https://www.roboticsproceedings.org/rss20/p041.html'
     },
     {
       id: 'mobility-vla',
@@ -299,6 +351,19 @@
       why: '도심 지도→언어 지시→연속 궤적 계층으로 야외 장거리 내비게이션을 구조화.',
       url: 'https://arxiv.org/abs/2611.05129'
     },
+    {
+      id: 'gavln-hinav',
+      short: 'GA-VLN / Hi-Nav',
+      title: 'GA-VLN (CVPR 2026) & Hi-Nav: Hierarchical Map-Guided Waypoint Reasoning (ECCV 2026)',
+      year: 2026,
+      venue: 'CVPR / ECCV 2026',
+      authors: 'J. Yang 외 (GA-VLN) · Z. Zhou, H. Fang 외 (Hi-Nav)',
+      part: 'p3',
+      partLabel: '3부 구조·지도',
+      track: 2,
+      why: '기하 인식 BEV 기반 4-액션 이산 청크(GA-VLN)와 지도 가이던스 웨이포인트→로컬 플래너 위임(Hi-Nav)이라는 두 실행 인터페이스를 대비.',
+      url: 'https://openaccess.thecvf.com/'
+    },
 
     // Part 4: Persistent Memory & 4D Worlds (2023-2026)
     {
@@ -384,15 +449,28 @@
     {
       id: 'live-pace',
       short: 'LiveVLN / PACE',
-      title: 'LiveVLN (RA-L 2026) · PACE (NeurIPS 2026) · NavBind / Where Did It Go Wrong?',
+      title: 'LiveVLN (RA-L 2026) · PACE (NeurIPS 2026) · DEHP · NavBind / Where Did It Go Wrong?',
       year: 2026,
       venue: 'RA-L / NeurIPS / ACL 2026',
-      authors: 'Xiangchen Wang 외 · Junnan Nie 외 · Josh Qixuan Sun 외 · Jianming Chen 외',
+      authors: 'Xiangchen Wang 외 · Junnan Nie 외 · Y. Zhao 외 · Josh Qixuan Sun 외 · Jianming Chen 외',
       part: 'p5',
       partLabel: '5부 현실·실패',
       track: 3,
-      why: 'Stop-and-Go 루프, 액션 청크 위상 불일치, 갈림길 바인딩 붕괴 등 실세계 실패 원인을 정밀 진단.',
+      why: 'Stop-and-Go 루프, 동적 실행 지평선(DEHP), 액션 청크 위상 불일치(PACE), 갈림길 바인딩 붕괴(NavBind) 등 실세계 실행·진단 병목을 해부.',
       url: 'https://ieeexplore.ieee.org/abstract/document/11694288/'
+    },
+    {
+      id: 'navitrace-social',
+      short: 'NaviTrace / Social-Nav',
+      title: 'NaviTrace (ICRA 2026) & VLM-Social-Nav (RA-L 2025)',
+      year: 2026,
+      venue: 'ICRA 2026 · RA-L 2025',
+      authors: 'T. Windecker 외 (NaviTrace) · Daeun Song, Xuesu Xiao, Dinesh Manocha 외 (VLM-Social-Nav)',
+      part: 'p5',
+      partLabel: '5부 현실·실패',
+      track: 3,
+      why: '이미지 공간 궤적 그라운딩 평가(NaviTrace)와 보행자·차량 문맥적 양보·대기(VLM-Social-Nav)로 정적 지시 추종을 넘어선 실세계 요구 조건을 제시.',
+      url: 'https://doi.org/10.1109/LRA.2024.3511409'
     }
   ];
 
@@ -408,7 +486,8 @@
     { id: 'sidewalkbench', x: 835, y: 66, w: 126, label: 'SidewalkBench', sub: '2026', color: 'var(--accent)', section: '#part-5' },
 
     // Track 1: Foundation & VLA (y = 146)
-    { id: 'vlfm', x: 495, y: 146, w: 84, label: 'VLFM', sub: '2024', color: 'var(--teal)', section: '#part-2' },
+    { id: 'rt1-rt2', x: 382, y: 146, w: 102, label: 'RT-2 / π₀', sub: '2023–25', color: 'var(--teal)', section: '#part-2-actions' },
+    { id: 'vlfm', x: 500, y: 146, w: 82, label: 'VLFM', sub: '2024', color: 'var(--teal)', section: '#part-2' },
     { id: 'mobility-vla', x: 615, y: 146, w: 112, label: 'Mobility VLA', sub: '2025', color: 'var(--teal)', section: '#part-2' },
     { id: 'navila', x: 732, y: 146, w: 84, label: 'NaVILA', sub: '2025', color: 'var(--teal)', section: '#part-2' },
     { id: 'omnivla', x: 848, y: 146, w: 100, label: 'OmniVLA', sub: '2026', color: 'var(--teal)', section: '#part-2' },
@@ -433,6 +512,7 @@
     ['vln-ce', 'waypoint'],
     ['rxr', 'vln-pe'],
     ['vln-pe', 'sidewalkbench'],
+    ['rt1-rt2', 'vlfm'],
     ['vlfm', 'mobility-vla'],
     ['mobility-vla', 'navila'],
     ['navila', 'omnivla'],
@@ -696,6 +776,13 @@
       simVsReal: '시뮬레이터는 추론 중 시간이 멈추지만(step-locked), 실제 물리 세계에서는 관성과 보행자, 네트워크 지연이 실시간으로 흐른다.',
       capability: 'Asynchronous Dual-System Control & Phase-Aware Chunk Execution',
       papers: 'LiveVLN (RA-L 2026) · DualVLN (ICLR 2026) · PACE (NeurIPS 2026) · SidewalkBench (CoRL 2026)'
+    },
+    waiting: {
+      title: '⑤ 임시 대기 vs 목표 종료 혼동 (Non-Terminal WAIT ≠ Goal STOP)',
+      symptom: '횡단보도·닫힌 엘리베이터·지나가는 보행자 앞에서 멈추려다 STOP으로 에피소드가 조기 종료되거나, 반대로 기다리지 않고 그대로 돌진한다.',
+      simVsReal: '정적 실내 벤치마크(R2R/VLN-CE)에는 양보·대기 상황이 없어 이산 액션 공간에 WAIT 토큰이 없고, 완료 플래그가 분리된 모델조차 동적 대기 문맥을 학습하지 못한다.',
+      capability: 'Decoupled Waiting Action Space & Context-Aware Yielding',
+      papers: 'OmniNav (ICLR 2026) · VLM-Social-Nav (RA-L 2025) · HA-VLN 2.0 (IROS 2026) · SidewalkBench (CoRL 2026)'
     }
   };
 
@@ -727,6 +814,13 @@
       simVsReal: 'Step-locked simulators pause physics during inference, whereas real inertia, pedestrians, and network latency never stop.',
       capability: 'Asynchronous Dual-System Control & Phase-Aware Chunk Execution',
       papers: 'LiveVLN (RA-L 2026) · DualVLN (ICLR 2026) · PACE (NeurIPS 2026) · SidewalkBench (CoRL 2026)'
+    },
+    waiting: {
+      title: '⑤ Temporary Waiting vs. Goal Termination (WAIT ≠ STOP)',
+      symptom: 'At crosswalks, closed elevator doors, or crossing pedestrians, policies either prematurely terminate via STOP or drive straight into moving hazards.',
+      simVsReal: 'Static indoor benchmarks omit dynamic yielding, leaving discrete VLN action spaces without a WAIT token and continuous policies untrained for context-aware pauses.',
+      capability: 'Decoupled Waiting Action Space & Context-Aware Yielding',
+      papers: 'OmniNav (ICLR 2026) · VLM-Social-Nav (RA-L 2025) · HA-VLN 2.0 (IROS 2026) · SidewalkBench (CoRL 2026)'
     }
   };
 
@@ -854,6 +948,22 @@
     'route-fork': {
       title: 'Route Fork Binding (갈림길 지시-행동 바인딩)',
       body: '복도 교차로나 여러 문이 동시에 보이는 분기점에서 언어 지시의 방향·순서 표현("두 번째 왼쪽")을 정확한 시각적 경로에 연결하는 능력이다.'
+    },
+    'action-tokenization': {
+      title: 'Action Tokenization (이산 액션 토큰화)',
+      body: 'RT-1·RT-2·OpenVLA에서 정립된 기법으로, 연속 로봇 행동을 256개 균일 구간(bin)이나 이산 기호로 양자화해 VLM이 다음 단어를 예측하듯 자기회귀로 행동을 생성하게 만든다.'
+    },
+    'waypoint-chunk': {
+      title: 'Continuous Waypoint Chunk (연속 웨이포인트 청크)',
+      body: '로봇 로컬 좌표계에서 미래 H개의 상대 위치·헤딩 시퀀스 {(x, y, θ)}를 한 번에 예측하는 내비게이션 액션 표현. Pure Pursuit 같은 연속 추종기와 결합해 부드러운 곡선 주행을 만든다.'
+    },
+    'receding-horizon': {
+      title: 'Receding Horizon Control (RHC · 실행 지평선)',
+      body: '미래 행동을 여러 단계 예측하고 그중 앞부분을 실행한 뒤 새 관측을 바탕으로 다시 계획하는 제어 방식이다.'
+    },
+    'non-terminal-wait': {
+      title: 'Non-Terminal Waiting (비종료 대기 · WAIT ≠ STOP)',
+      body: '목적지 도착으로 에피소드를 끝내는 STOP과 달리, 보행자·차량·엘리베이터 문 앞에서 잠시 정지했다가 상황이 풀리면 주행을 재개하는 문맥적 대기 능력이다.'
     }
   };
 

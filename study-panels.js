@@ -111,7 +111,7 @@ print(f"SR: {sum(e['success'] for e in sample)/len(sample):.2f} | SPL: {compute_
     },
 
     part2: {
-      title: 'Part 02 · 완전 정복 (Zero-Shot VLM → Navigation VLA)',
+      title: 'Part 02 · 완전 정복 (VLA 촉진 → Navigation Action 서베이)',
       formulas: [
         {
           name: 'VLFM 프론티어 가치 스코어',
@@ -121,22 +121,31 @@ print(f"SR: {sum(e['success'] for e in sample)/len(sample):.2f} | SPL: {compute_
         {
           name: 'Omni-Modal VLA 액션 청크',
           expr: '$$p_\\theta(a_{t:t+H-1} \\mid o_{t-k:t}, g_m), \\quad g_m \\subseteq \\{I, o_g, \\mathbf{p}_g\\}$$',
-          role: '언어·목표 이미지·2D 포즈 등 임의 목표 모달리티를 단일 정책 백본으로 통합한다.'
+          role: '조작 VLA의 Action Chunking을 내비게이션으로 이식해 임의 목표 모달리티를 단일 백본으로 통합한다.'
+        },
+        {
+          name: '완료 플래그 분리 웨이포인트 (OmniNav)',
+          expr: '$$\\mathbf{w}_t^{(i)} = \\left(x^{(i)},\\, y^{(i)},\\, \\sin\\theta^{(i)},\\, \\cos\\theta^{(i)},\\, c^{(i)}\\right)$$',
+          role: '연속 궤적 좌표와 이진 목표 완료 플래그 $c^{(i)}\\in\\{0,1\\}$을 분리해 비종료 대기 표현의 구조적 토대를 연다.'
         }
       ],
       troubles: [
         {
           sym: '⚠ 비디오 기반 VLA가 30초 이상 주행하면 추론 속도가 급격히 느려지거나 OOM 발생',
-          cause: '프레임당 수백 개의 비전 토큰이 선형 누적되어 Self-Attention 연산량이 $O(T^2)$로 폭발함.',
+          cause: '프레임당 수백 개의 비전 토큰이 선형 누적되어 Self-Attention 연산량이 $O(T^2)$로 폭발함(무제한 누적 히스토리의 병목).',
           fix: 'Uni-NaVid의 온라인 시공간 토큰 병합(online token merging)이나 슬라이딩 윈도우 + 압축 메모리를 사용한다.'
         },
         {
           sym: '⚠ 4족 보행 로봇에 VLA 저수준 속도 명령을 직접 연결했더니 계단·문턱에서 전복',
           cause: 'VLM이 로봇 동역학·발 디딤 안정성을 알지 못한 채 급격한 회전/전진 명령을 출력.',
-          fix: 'NaVILA처럼 VLA는 중간 이동 명령("앞으로 50cm")만 내리고, 저수준 보행 RL 정책이 관절 토크를 책임진다.'
+          fix: 'NaVILA처럼 VLA는 중간 이동 명령("앞으로 75cm")만 내리고, 저수준 보행 RL 정책이 관절 토크를 책임진다.'
         }
       ],
       quizzes: [
+        {
+          q: '조작 VLA(RT-2 · OpenVLA · Diffusion Policy · π₀)의 어떤 방법론적 요소가 2024–2026 VLN의 액션 공간을 분화시켰는가?',
+          a: '① RT-2/OpenVLA의 이산 토큰화는 NaVid·NaVILA·JanusVLN·ActiveVLN 같은 이산 원시·중간 언어 명령 VLN으로, ② ACT/Diffusion Policy의 Action Chunking·RHC는 OmniVLA·OmniNav의 연속 상대 웨이포인트 청크로, ③ π₀/π₀.₅의 연속 Action Expert와 Slow-Fast 분리는 DualVLN 같은 비동기 System 2/1 구조로 직결되었다.'
+        },
         {
           q: 'Mobility VLA처럼 환경 투어 영상을 Long-Context VLM에 통째로 넣는 방식의 강점과 한계는?',
           a: '강점은 별도 3D 재구성 없이도 "아까 지나친 노란 포스터 옆" 같은 멀티모달·장거리 질의를 즉시 매칭할 수 있다는 점이다. 한계는 사전 투어 영상이 없는 완전히 처음 가는(unseen) 환경이나, 투어 이후 물체가 바뀐 동적 환경에는 바로 적용하기 어렵다는 점이다.'
@@ -251,7 +260,7 @@ for step in range(1, 4):
     },
 
     part5: {
-      title: 'Part 05 · 완전 정복 (Embodied Gap & Diagnostics)',
+      title: 'Part 05 · 완전 정복 (Embodied Gap · Diagnostics · Waiting)',
       formulas: [
         {
           name: 'Embodied Gap 이중 분포 이동',
@@ -262,6 +271,11 @@ for step in range(1, 4):
           name: '액션 청크 위상 드리프트',
           expr: '$$\\text{drift}(L_{\\text{VLM}}) \\approx \\int_{t_0}^{t_0+L_{\\text{VLM}}} v(\\tau)\\,d\\tau$$',
           role: '추론 지연 동안 로봇이 이동한 거리만큼 다음 청크의 시작 위상이 어긋난다(PACE · LiveVLN).'
+        },
+        {
+          name: '비종료 대기(WAIT) vs 목표 종료(STOP) 분리',
+          expr: '$$\\text{WAIT}: (\\|\\Delta\\mathbf{p}\\|<\\epsilon_p,\\; c_{\\text{done}}=0) \\;\\neq\\; \\text{STOP}: (c_{\\text{done}}=1)$$',
+          role: '물리적 정지와 에피소드 종료를 분리해야 보행자·차량·엘리베이터 앞 대기 후 주행을 재개할 수 있다.'
         }
       ],
       troubles: [
@@ -274,6 +288,11 @@ for step in range(1, 4):
           sym: '⚠ 복도 갈림길에서 "두 번째 왼쪽" 지시를 첫 번째 문으로 오판',
           cause: '시야각과 지연 프레임 때문에 언어 구절과 분기점 간 Instruction-Action Binding이 어긋남(NavBind).',
           fix: '분기점 전후의 의미 진행도(Progress-Think)를 명시적으로 추적하고 갈림길 진입 전 감속한다.'
+        },
+        {
+          sym: '⚠ 복도에서 보행자나 닫힌 엘리베이터를 만나자마자 에피소드가 실패로 종료됨',
+          cause: '이산 VLN 액션 공간에 WAIT 토큰이 없어 정지 의도가 STOP(목표 완료)과 결합되어 조기 종료를 유발함.',
+          fix: 'OmniNav처럼 완료 플래그 $c$를 액션 궤적과 분리하고, VLM-Social-Nav·HA-VLN 2.0 계열의 문맥적 대기 데이터를 함께 학습한다.'
         }
       ],
       quizzes: [
