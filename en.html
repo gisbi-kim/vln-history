@@ -255,6 +255,18 @@
           Yet humans do not specify goals as coordinates—they say <em>"go past the glass door into the meeting room on the left."</em> Bridging that gap is where VLN begins.
         </blockquote>
 
+        <div class="essay-prose">
+          <p>
+            A common misconception when entering mobile robotics is treating navigation as a solved graph-search exercise.
+            The moment a physical wheeled robot is placed in a real hallway, the problem splits into three coupled challenges under uncertainty: wheels slip, range sensors carry noise, and unmapped chairs appear mid-corridor.
+            Every fraction of a second, the robot must jointly answer where it is (<strong>Localization</strong>), what space is free or occupied (<strong>Mapping</strong>), and what steering velocities safely reach the target (<strong>Planning &amp; Control</strong>).
+          </p>
+          <p>
+            Over half a century, classical robotics decomposed these challenges with remarkable clarity: A* (1968) formalized heuristic global search, Occupancy Grids (1989) and Probabilistic Robotics (2005) unified Bayesian filtering and SLAM, and Pure Pursuit (1991) gave closed-form geometric path tracking.
+            Crucially, Benjamin Kuipers’s Spatial Semantic Hierarchy (1991/2000) already argued that geometric maps alone are insufficient—robots also need topological and semantic abstractions. By 2016, Cadena et al. declared geometric SLAM mature and named <strong>semantic understanding</strong> the next frontier. Keeping this classical stack in mind makes it immediately clear which layers modern Navigation VLAs replace with neural networks—and which ones they quietly inherit.
+          </p>
+        </div>
+
         <div class="tufte-row">
           <div class="tufte-main">
             <div class="env-box env-definition">
@@ -323,6 +335,18 @@
             <div class="motion-step-dots"><span></span><span></span><span></span></div>
           </figcaption>
         </figure>
+
+        <div class="essay-prose">
+          <p>
+            When <strong>R2R (CVPR 2018)</strong> launched VLN on scanned Matterport3D homes, its creators made a smart simplification: place panoramic nodes across each building so an agent teleports cleanly from node to node without worrying about wheel physics or wall collisions.
+            That abstraction accelerated vision-language research rapidly, pushing simulator success rates toward 70%—while silently masking the physical difficulty of navigation.
+          </p>
+          <p>
+            Two realities shattered that comfort in 2020. First, <strong>VLN-CE (ECCV 2020)</strong> deleted the pre-built graph and forced agents to act via low-level Habitat steps (<code>forward 0.25m</code>, <code>turn 15°</code>): a 5-hop trajectory exploded into 60–100 error-prone steps where minor heading slips ended in doorframe collisions.
+            Second, <strong>RxR (EMNLP 2020)</strong> revealed that R2R’s shortest-path bias let agents ignore detailed language and guess shortest routes, motivating multilingual instructions densely aligned with speaker gaze traces.
+            The field’s first major architectural response—<strong>Waypoint Models (ICCV 2021)</strong>—rediscovered classical hierarchy: let a geometric predictor propose collision-free local waypoints, let the language policy choose semantically among them, and delegate motion to a low-level controller.
+          </p>
+        </div>
 
         <div class="tufte-row">
           <div class="tufte-main">
@@ -420,6 +444,18 @@
         <div id="part-2-actions">
           <h3>2A. How Manipulation VLA Action Design Translates into VLN</h3>
 
+          <div class="essay-prose">
+            <p>
+              Through 2023, VLN remained a specialized ecosystem trained on a few dozen Matterport3D buildings—brittle whenever an instruction mentioned an unseen object or encountered a real doorway.
+              The catalyst that transformed VLN came from robotic <strong>manipulation VLAs</strong>.
+              In 2023, <strong>RT-1</strong> and <strong>RT-2</strong> asked a bold question: what if an internet-pretrained VLM predicted physical robot actions just like the next English token? By quantizing 7-DoF end-effector deltas into 256 discrete bins (later open-sourced in <strong>OpenVLA</strong>), web-scale semantic reasoning transferred directly into physical control.
+            </p>
+            <p>
+              Yet 256-bin single-step tokenization soon hit two walls: staircase quantization errors with slow 1–5Hz autoregressive decoding, and compounding drift plus multimodal mode-averaging.
+              In response, <strong>ACT</strong> and <strong>Diffusion Policy (RSS 2023)</strong> established <strong>Action Chunking</strong> and <strong>Receding Horizon Control (RHC)</strong>—predicting an entire $H$-step sequence and executing only the leading prefix before replanning—while <strong>$\pi_0$ (RSS 2025)</strong> and <strong>$\pi_{0.5}$ (CoRL 2025)</strong> attached a continuous 50Hz Flow-Matching Action Expert and separated slow high-level reasoning from fast motor control.
+            </p>
+          </div>
+
           <div class="pillar-grid">
             <div class="pillar-card">
               <div class="pillar-num">GEN 01 · RT-1 / RT-2 / OpenVLA</div>
@@ -436,6 +472,19 @@
               <h4 class="pillar-title">Action Expert + Slow-Fast → System 2 / 1</h4>
               <p class="pillar-desc">Pairing a slow semantic VLM with a fast continuous Flow/DiT action expert inspired asynchronous navigation architectures (<code>DualVLN</code>, <code>WayTrace</code>, <code>Hi-Nav</code>) separating reasoning from 20Hz motion.</p>
             </div>
+          </div>
+
+          <div class="essay-prose">
+            <h4 class="narrative-sub">Why 7-DoF Arm Actions Cannot Drop Straight onto Mobile Robots</h4>
+            <p>
+              Unlike tabletop arms watched by fixed third-person and wrist cameras over a 1m workspace, a VLN robot relies on a narrow <strong>egocentric camera</strong> across tens of meters of unseen hallways—and runs on heterogeneous wheeled, legged, or aerial bases.
+              Rather than predicting wheel PWM or 12 quadruped joint torques directly from a 7B VLM, 2024–2026 VLN methods converged on <strong>four distinct action interfaces</strong> between semantic reasoning and geometric control:
+            </p>
+            <p>
+              <strong>(1) Discrete tokens &amp; mid-level language actions</strong> descend directly from RT-2: <code>NaVid</code> and <code>JanusVLN</code> predict 1 primitive step per call, <code>NaVILA</code> emits mid-level language instructions (<code>"forward 75cm"</code>, <code>"turn left 30°"</code>) executed by an RL gait policy, and <code>Uni-NaVid</code>, <code>ActiveVLN</code> ($\le 3$), and <code>GA-VLN</code> (4) chunk multiple discrete steps—easy to train with VLM language heads, but prone to choppy stop-turn-go trajectories.
+              <strong>(2) Continuous waypoint chunks</strong> import Diffusion Policy and OpenVLA into $SE(2)$: <code>OmniVLA</code> directly adapts OpenVLA to output 8 relative 2D waypoints, <code>OmniNav</code> predicts 5 waypoints with heading $(\sin\theta, \cos\theta)$ and a binary arrival flag $c^{(i)}$, and <code>NavFoM</code> generalizes trajectories across embodiments—yielding smooth arcs at the cost of monocular metric scale error.
+              <strong>(3–4) Hybrid Slow-Fast &amp; image-space traces</strong> bypass direct metric regression inside 2D-pretrained VLMs: <code>DualVLN</code>’s slow System 2 outputs a 2D pixel goal when the target is visible (falling back to $\le 4$ discrete actions when out of FoV), while its fast DiT System 1 denoises 32 smooth continuous waypoints; <code>WayTrace</code> and <code>NaviTrace</code> likewise ground navigation as 2D visual traces before lifting to 3D control.
+            </p>
           </div>
 
           <div class="table-wrap">
@@ -674,6 +723,15 @@
           </figcaption>
         </figure>
 
+        <div class="essay-prose">
+          <p>
+            Putting monolithic 7B VLMs directly onto moving robots immediately exposed three structural tensions.
+            First is the <strong>timescale mismatch</strong>: VLM inference runs at 1–2Hz while mobile bases need 10–30Hz reactive control. <strong>DualVLN</strong> and <strong>StreamVLN</strong> resolve this by resurrecting classical rate separation—an asynchronous slow System 2 VLM for semantic grounding paired with a fast System 1 trajectory controller.
+            Second is <strong>semantic-spatial interference</strong>: CLIP/SigLIP encoders are trained for viewpoint invariance ("this is a sofa from any angle"), stripping away the exact 3D metric geometry needed to locate a door 1.5m behind it. <strong>JanusVLN</strong> keeps semantics and 3D spatiality in two separate implicit memories.
+            Third, pure behavior cloning freezes the moment a robot enters an out-of-distribution wrong hallway—driving <strong>OmniNav</strong> and <strong>ActiveVLN</strong> toward active exploration and multi-turn RL—while <strong>FloNa</strong>, <strong>FloVerse</strong>, and <strong>WayTrace</strong> condition directly on human-readable floor plans and urban maps to slash global search entropy.
+          </p>
+        </div>
+
         <div class="tufte-row">
           <div class="tufte-main">
             <div class="env-box env-definition">
@@ -815,6 +873,14 @@
             <div class="motion-step-dots"><span></span><span></span><span></span></div>
           </figcaption>
         </figure>
+
+        <div class="essay-prose">
+          <p>
+            Standard VLN benchmarks suffer from episodic amnesia: after every mission, the robot wipes its memory clean and wanders through the same building as a stranger.
+            <strong>IVLN (CVPR 2023)</strong> broke that assumption by chaining tours across persistent environments, while <strong>ReMEmbR (ICRA 2025)</strong> turned hours of egocentric video into a spatio-temporal vector database queried by an LLM agent ("go back to the coffee machine we passed five minutes ago").
+            Yet remembering everything creates a counter-intuitive hazard—<strong>memory pollution</strong>. When yesterday’s open shortcut door is locked today, stale memories override fresh observations. Consequently, 2026 research shifted from hoarding history to <strong>selective forgetting (MOON)</strong> and probabilistic <strong>4D belief updating (EvoNav-Bench, Predictive 4D Belief)</strong> over evolving real-world buildings.
+          </p>
+        </div>
 
         <div class="tufte-row">
           <div class="tufte-main">
